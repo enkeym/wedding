@@ -9,9 +9,9 @@ export default function GoldDivider({ className = "" }: { className?: string }) 
       initial={{ opacity: 0, scaleX: 0 }}
       whileInView={{ opacity: 1, scaleX: 1 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.8 }}
+      transition={{ duration: 1.2, ease: "easeOut" }}
     >
-      <svg width="120" height="24" viewBox="0 0 120 24" fill="none" className="text-gold">
+      <svg width="120" height="24" viewBox="0 0 120 24" fill="none" className="text-sage">
         <path
           d="M0 12 C20 12, 25 4, 35 4 C45 4, 45 12, 50 12 C55 12, 55 4, 60 4 C65 4, 65 20, 70 20 C75 20, 75 12, 85 12 C95 12, 100 12, 120 12"
           stroke="currentColor"

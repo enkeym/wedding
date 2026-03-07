@@ -17,7 +17,7 @@ export default function ConfettiEffect({ active }: { active: boolean }) {
 
   useEffect(() => {
     if (!active) return;
-    const colors = ["#C9A96E", "#D4A0A0", "#E8D5C0", "#FDF8F4", "#D4B97A"];
+    const colors = ["#4A7A56", "#8BAF8B", "#2D5A3D", "#F0E6D8", "#FDF5E8"];
     const newParticles: Particle[] = Array.from({ length: 40 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,

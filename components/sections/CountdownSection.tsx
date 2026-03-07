@@ -8,10 +8,13 @@ import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import MiniCalendar from "@/components/ui/MiniCalendar";
 import GoldDivider from "@/components/ui/GoldDivider";
 
+const INITIAL_TIME = { days: 0, hours: 0, minutes: 0, seconds: 0 };
+
 export default function CountdownSection() {
-  const [time, setTime] = useState(getTimeRemaining(WEDDING_DATE));
+  const [time, setTime] = useState(INITIAL_TIME);
 
   useEffect(() => {
+    setTime(getTimeRemaining(WEDDING_DATE));
     const interval = setInterval(() => {
       setTime(getTimeRemaining(WEDDING_DATE));
     }, 1000);
@@ -29,11 +32,11 @@ export default function CountdownSection() {
     <section id="countdown" className="py-20 md:py-32 px-6">
       <div className="max-w-4xl mx-auto text-center">
         <motion.h2
-          className="font-heading italic text-3xl md:text-5xl text-chocolate mb-12"
-          initial={{ opacity: 0, y: 20 }}
+          className="font-heading text-3xl md:text-5xl text-cream mb-12"
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 1.0, ease: "easeOut" }}
         >
           До нашего счастливого дня
         </motion.h2>
@@ -43,7 +46,7 @@ export default function CountdownSection() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 1.0, delay: 0.2, ease: "easeOut" }}
         >
           {counters.map((c, i) => (
             <motion.div
@@ -51,7 +54,7 @@ export default function CountdownSection() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.3 + i * 0.1 }}
+              transition={{ delay: 0.4 + i * 0.15, duration: 0.8, ease: "easeOut" }}
             >
               <AnimatedCounter value={c.value} label={c.label} />
             </motion.div>
@@ -63,11 +66,11 @@ export default function CountdownSection() {
         </div>
 
         <motion.p
-          className="font-heading text-2xl md:text-3xl text-chocolate"
+          className="font-heading text-2xl md:text-3xl text-cream"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
+          transition={{ delay: 0.6, duration: 1.0 }}
         >
           27 июня 2026 года
         </motion.p>

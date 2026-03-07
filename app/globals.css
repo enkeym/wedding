@@ -1,36 +1,51 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ivory: #FDF8F4;
-  --color-gold: #C9A96E;
-  --color-chocolate: #3D3229;
-  --color-warm: #7A6B5D;
-  --color-beige: #E8D5C0;
-  --color-rose: #D4A0A0;
-  --color-gold-light: #D4B97A;
+  --color-cream: #fdf5e8;
+  --color-sage: #4a7a56;
+  --color-forest: #1a3328;
+  --color-moss: #8baf8b;
+  --color-petal: #f0e6d8;
+  --color-rose: #c97070;
+  --color-leaf: #2d5a3d;
 
   --font-heading: var(--font-cormorant);
-  --font-body: var(--font-montserrat);
+  --font-body: var(--font-cormorant);
   --font-script: var(--font-great-vibes);
 }
 
 html {
   scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 body {
-  background: var(--color-ivory);
-  color: var(--color-chocolate);
-  font-family: var(--font-body), sans-serif;
+  background: var(--color-forest);
+  color: var(--color-cream);
+  font-family: var(--font-body), serif;
+  font-style: italic;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  overflow: none;
 }
 
 ::selection {
-  background: var(--color-beige);
-  color: var(--color-chocolate);
+  background: var(--color-leaf);
+  color: var(--color-cream);
 }
 
 input,
 select,
 textarea {
-  font-family: var(--font-body), sans-serif;
+  font-family: var(--font-body), serif;
+  font-style: italic;
 }

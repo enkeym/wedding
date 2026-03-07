@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Montserrat, Great_Vibes } from "next/font/google";
+import { Cormorant_Garamond, Great_Vibes } from "next/font/google";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -7,13 +7,6 @@ const cormorant = Cormorant_Garamond({
   subsets: ["cyrillic", "latin"],
   weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
-  display: "swap",
-});
-
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["cyrillic", "latin"],
-  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
@@ -43,7 +36,7 @@ export default function RootLayout({
   return (
     <html lang="ru">
       <body
-        className={`${cormorant.variable} ${montserrat.variable} ${greatVibes.variable} antialiased`}
+        className={`${cormorant.variable} ${greatVibes.variable} antialiased`}
       >
         {children}
       </body>

@@ -3,19 +3,23 @@
 import { motion } from "framer-motion";
 
 const DAYS_OF_WEEK = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+const MONTH_NAMES = [
+  "январь", "февраль", "март", "апрель", "май", "июнь",
+  "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь",
+];
 
 interface MiniCalendarProps {
   year: number;
-  month: number; // 0-indexed
+  month: number;
   highlightDay: number;
 }
 
 export default function MiniCalendar({ year, month, highlightDay }: MiniCalendarProps) {
   const firstDay = new Date(year, month, 1).getDay();
-  const offset = firstDay === 0 ? 6 : firstDay - 1; // Monday-based
+  const offset = firstDay === 0 ? 6 : firstDay - 1;
   const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-  const monthName = new Date(year, month).toLocaleString("ru-RU", { month: "long" });
+  const monthName = MONTH_NAMES[month];
 
   const cells: (number | null)[] = [];
   for (let i = 0; i < offset; i++) cells.push(null);
@@ -23,18 +27,18 @@ export default function MiniCalendar({ year, month, highlightDay }: MiniCalendar
 
   return (
     <motion.div
-      className="inline-block bg-white/60 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-gold/20"
+      className="inline-block bg-leaf/30 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-sage/20"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: 0.3 }}
     >
-      <p className="text-center font-heading text-lg md:text-xl text-chocolate capitalize mb-3">
+      <p className="text-center font-heading text-lg md:text-xl text-cream capitalize mb-3">
         {monthName} {year}
       </p>
       <div className="grid grid-cols-7 gap-1 text-center">
         {DAYS_OF_WEEK.map((d) => (
-          <div key={d} className="text-xs text-warm font-body py-1">
+          <div key={d} className="text-xs text-moss font-body py-1">
             {d}
           </div>
         ))}
@@ -44,7 +48,7 @@ export default function MiniCalendar({ year, month, highlightDay }: MiniCalendar
               <>
                 {day === highlightDay && (
                   <motion.div
-                    className="absolute inset-0 rounded-full border-2 border-gold bg-gold/10"
+                    className="absolute inset-0 rounded-full border-2 border-sage bg-sage/15"
                     animate={{ scale: [1, 1.15, 1] }}
                     transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                   />
@@ -52,8 +56,8 @@ export default function MiniCalendar({ year, month, highlightDay }: MiniCalendar
                 <span
                   className={`relative z-10 text-sm font-body ${
                     day === highlightDay
-                      ? "text-gold font-semibold"
-                      : "text-chocolate"
+                      ? "text-sage font-semibold"
+                      : "text-cream"
                   }`}
                 >
                   {day}

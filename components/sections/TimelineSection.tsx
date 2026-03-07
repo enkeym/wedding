@@ -18,30 +18,28 @@ export default function TimelineSection() {
     <section className="py-20 md:py-32 px-6">
       <div className="max-w-4xl mx-auto">
         <motion.h2
-          className="font-heading italic text-3xl md:text-5xl text-chocolate text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
+          className="font-heading text-3xl md:text-5xl text-cream text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 1.0, ease: "easeOut" }}
         >
           Программа дня
         </motion.h2>
 
         <div ref={containerRef} className="relative">
-          {/* Vertical line — desktop */}
           <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2">
-            <div className="absolute inset-0 bg-beige" />
+            <div className="absolute inset-0 bg-leaf" />
             <motion.div
-              className="absolute top-0 left-0 w-full bg-gold origin-top"
+              className="absolute top-0 left-0 w-full bg-sage origin-top"
               style={{ height: lineHeight }}
             />
           </div>
 
-          {/* Vertical line — mobile */}
           <div className="md:hidden absolute left-5 top-0 bottom-0 w-px">
-            <div className="absolute inset-0 bg-beige" />
+            <div className="absolute inset-0 bg-leaf" />
             <motion.div
-              className="absolute top-0 left-0 w-full bg-gold origin-top"
+              className="absolute top-0 left-0 w-full bg-sage origin-top"
               style={{ height: lineHeight }}
             />
           </div>

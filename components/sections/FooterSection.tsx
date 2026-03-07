@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Send } from "lucide-react";
+import { Send, Heart } from "lucide-react";
 import { COUPLE, TELEGRAM_CHAT_URL } from "@/lib/constants";
 
 export default function FooterSection() {
@@ -9,49 +9,49 @@ export default function FooterSection() {
     <footer className="py-20 md:py-28 px-6 text-center">
       <div className="max-w-2xl mx-auto">
         <motion.p
-          className="font-body text-warm text-sm tracking-widest uppercase mb-4"
+          className="font-body text-moss text-sm tracking-widest uppercase mb-4"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 1.0 }}
         >
           С любовью,
         </motion.p>
 
         <motion.h2
-          className="font-script text-5xl md:text-7xl text-gold mb-4"
+          className="font-script text-5xl md:text-7xl text-sage mb-4"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 1.2, ease: "easeOut" }}
         >
           {COUPLE.groom} & {COUPLE.bride}
         </motion.h2>
 
         <motion.div
-          className="text-2xl mb-4"
-          animate={{ scale: [1, 1.2, 1] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="mb-4"
+          animate={{ scale: [1, 1.15, 1] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         >
-          🤍
+          <Heart className="inline-block text-sage" size={24} fill="currentColor" />
         </motion.div>
 
         <motion.p
-          className="font-heading text-xl text-chocolate mb-8"
+          className="font-heading text-xl text-cream mb-8"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
+          transition={{ delay: 0.4, duration: 1.0 }}
         >
           27 июня 2026
         </motion.p>
 
         <motion.blockquote
-          className="font-heading italic text-warm text-base md:text-lg leading-relaxed mb-10 max-w-md mx-auto"
+          className="font-heading text-moss text-base md:text-lg leading-relaxed mb-10 max-w-md mx-auto"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
+          transition={{ delay: 0.6, duration: 1.0 }}
         >
           &laquo;Не в том счастье, что нашли друг друга,
           а в том, что нашли — и не отпустили.&raquo;
@@ -61,23 +61,23 @@ export default function FooterSection() {
           href={TELEGRAM_CHAT_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-gold/10 text-gold border border-gold/30 rounded-full font-body text-sm hover:bg-gold/20 transition-colors"
-          whileHover={{ scale: 1.05 }}
+          className="inline-flex items-center gap-2 px-6 py-3 bg-sage/15 text-sage border border-sage/30 rounded-full font-body text-sm hover:bg-sage/25 transition-colors duration-300"
+          whileHover={{ scale: 1.04, transition: { duration: 0.3 } }}
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
+          transition={{ delay: 0.8, duration: 0.8 }}
         >
           <Send size={16} />
           Наш Telegram-чат
         </motion.a>
 
         <motion.p
-          className="mt-16 text-xs text-beige font-body"
+          className="mt-16 text-xs text-leaf font-body"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.6 }}
+          transition={{ delay: 1.0, duration: 0.8 }}
         >
           Сделано с любовью
         </motion.p>

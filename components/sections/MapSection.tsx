@@ -23,11 +23,11 @@ export default function MapSection() {
     <section className="py-20 md:py-32 px-6">
       <div className="max-w-4xl mx-auto">
         <motion.h2
-          className="font-heading italic text-3xl md:text-5xl text-chocolate text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
+          className="font-heading text-3xl md:text-5xl text-cream text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 1.0, ease: "easeOut" }}
         >
           Как нас найти
         </motion.h2>
@@ -36,18 +36,18 @@ export default function MapSection() {
           {locations.map((loc, i) => (
             <motion.div
               key={i}
-              className="bg-white/70 backdrop-blur-sm border border-gold/20 rounded-2xl overflow-hidden"
-              initial={{ opacity: 0, x: i === 0 ? -40 : 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              className="bg-leaf/40 backdrop-blur-sm border border-sage/20 rounded-2xl overflow-hidden"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
+              transition={{ duration: 0.9, delay: i * 0.2, ease: "easeOut" }}
             >
               <motion.div
-                className="relative w-full h-48 bg-beige/30"
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                className="relative w-full h-48 bg-leaf/30"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.3 }}
+                transition={{ duration: 0.8, delay: 0.3 }}
               >
                 <iframe
                   src={loc.embedUrl}
@@ -62,20 +62,20 @@ export default function MapSection() {
 
               <div className="p-5 md:p-6">
                 <div className="flex items-center gap-2 mb-2">
-                  <MapPin className="text-gold" size={18} />
-                  <span className="font-heading text-lg text-gold">{loc.label}</span>
+                  <MapPin className="text-sage" size={18} />
+                  <span className="font-heading text-lg text-sage">{loc.label}</span>
                 </div>
-                <h3 className="font-heading text-xl text-chocolate mb-1">{loc.name}</h3>
-                <p className="text-sm text-warm font-body mb-1">{loc.address}</p>
-                <p className="text-sm text-warm font-body mb-4">
+                <h3 className="font-heading text-xl text-cream mb-1">{loc.name}</h3>
+                <p className="text-sm text-moss font-body mb-1">{loc.address}</p>
+                <p className="text-sm text-moss font-body mb-4">
                   Начало в {loc.time}
                 </p>
                 <motion.a
                   href={loc.yandexMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-gold/10 text-gold border border-gold/30 rounded-full text-sm font-body hover:bg-gold/20 transition-colors"
-                  whileHover={{ scale: 1.03 }}
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-sage/15 text-sage border border-sage/30 rounded-full text-sm font-body hover:bg-sage/25 transition-colors duration-300"
+                  whileHover={{ scale: 1.03, transition: { duration: 0.3 } }}
                 >
                   Открыть в Яндекс.Картах
                   <ExternalLink size={14} />

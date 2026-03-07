@@ -1,29 +1,43 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
-import MonogramLogo from "@/components/ui/MonogramLogo";
-import GoldDivider from "@/components/ui/GoldDivider";
+import Image from "next/image"
+import { motion } from "framer-motion"
+import { ChevronDown, Heart } from "lucide-react"
+import MonogramLogo from "@/components/ui/MonogramLogo"
+import GoldDivider from "@/components/ui/GoldDivider"
+import HandwritingText from "@/components/ui/HandwritingText"
+
+const greeting = "Дорогие и любимые гости!"
 
 const paragraphs = [
-  "Дорогие и любимые гости! 🤍",
-  "С трепетом и радостью приглашаем Вас\nразделить с нами один из самых счастливых\nи волнительных дней нашей жизни —\nдень нашей свадьбы.",
-  "Торжественная церемония бракосочетания состоится\nв городе Москве, во Дворце Бракосочетания,\nпо адресу: ул. Юных Ленинцев, д. 35, корп. 1.\nНачало в 12:05.",
-  "Всю подробную информацию мы с любовью\nсобрали для Вас на этом сайте-приглашении.",
-  "Мы создали уютный общий чат, ссылку на который\nВы найдёте ниже — там мы сможем делиться\nтёплыми фотографиями и видео с торжества 🤍",
-  "Пожалуйста, сообщите нам о возможности\nприсутствовать — мы примем любое Ваше решение\nс пониманием. Но знайте: без каждого из Вас\nнаш праздник не будет таким душевным и памятным.",
-  "Будем счастливы отметить этот день вместе с Вами!",
-];
+  "С трепетом и радостью приглашаем Вас разделить с нами один из самых счастливых и волнительных дней нашей жизни — день нашей свадьбы.",
+  "Торжественная церемония бракосочетания состоится в городе Москве, во Дворце Бракосочетания, по адресу: ул. Юных Ленинцев, д. 35, корп. 1. Начало в 12:05.",
+  "Всю подробную информацию мы с любовью собрали для Вас на этом сайте-приглашении.",
+  "Мы создали уютный общий чат, ссылку на который Вы найдёте ниже — там мы сможем делиться тёплыми фотографиями и видео с торжества.",
+  "Пожалуйста, сообщите нам о возможности присутствовать — мы примем любое Ваше решение с пониманием. Но знайте: без каждого из Вас наш праздник не будет таким душевным и памятным.",
+  "Будем счастливы отметить этот день вместе с Вами!"
+]
 
-export default function HeroSection() {
+const GREETING_DELAY = 0.5
+const GREETING_DURATION = 2
+const PARAGRAPH_DURATION = 2
+const PARAGRAPH_GAP = 0.1
+
+function getParagraphDelay(index: number) {
+  return GREETING_DELAY + GREETING_DURATION + 0.3 + index * (PARAGRAPH_DURATION + PARAGRAPH_GAP)
+}
+
+const TOTAL_END =
+  getParagraphDelay(paragraphs.length - 1) + PARAGRAPH_DURATION + 0.3
+
+export default function HeroSection({ ready = false }: { ready?: boolean }) {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <motion.div
         className="absolute inset-0"
         initial={{ scale: 1.05 }}
         animate={{ scale: 1 }}
-        transition={{ duration: 8, ease: "easeOut" }}
+        transition={{ duration: 10, ease: "easeOut" }}
       >
         <Image
           src="/images/hero-bg.jpg"
@@ -35,54 +49,74 @@ export default function HeroSection() {
         />
       </motion.div>
 
-      <div className="absolute inset-0 bg-gradient-to-b from-ivory/80 via-ivory/60 to-ivory/80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-forest/85 via-forest/65 to-forest/85" />
 
       <div className="relative z-20 text-center px-6 py-20 max-w-2xl mx-auto">
         <MonogramLogo className="mb-8 flex items-center justify-center" />
 
         <GoldDivider />
 
-        <div className="space-y-6 mt-4">
+        <div className="space-y-4 mt-4">
+          <HandwritingText
+            text={greeting}
+            duration={GREETING_DURATION}
+            className="text-xl md:text-2xl font-heading text-cream"
+            delay={GREETING_DELAY}
+            ready={ready}
+          />
+
           {paragraphs.map((text, i) => (
-            <motion.p
+            <HandwritingText
               key={i}
-              className={`font-body text-chocolate leading-relaxed whitespace-pre-line ${
-                i === 0
-                  ? "text-xl md:text-2xl font-heading italic text-chocolate"
-                  : "text-sm md:text-base text-warm"
-              }`}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.8 + i * 0.2 }}
-            >
-              {text}
-            </motion.p>
+              text={text}
+              duration={PARAGRAPH_DURATION}
+              className="text-sm md:text-base text-moss"
+              delay={getParagraphDelay(i)}
+              ready={ready}
+            />
           ))}
         </div>
 
         <motion.div
           className="mt-6"
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ delay: 2.8, type: "spring", stiffness: 200 }}
+          initial={{ scale: 0, opacity: 0 }}
+          animate={ready ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
+          transition={{
+            delay: TOTAL_END,
+            duration: 0.8,
+            type: "spring",
+            stiffness: 120
+          }}
         >
-          <span className="text-2xl">🤍</span>
+          <Heart
+            className="inline-block text-sage"
+            size={28}
+            fill="currentColor"
+          />
         </motion.div>
 
         <GoldDivider className="mt-4" />
 
         <motion.button
-          className="mt-8 text-gold"
+          className="mt-8 text-sage"
           onClick={() =>
-            document.getElementById("countdown")?.scrollIntoView({ behavior: "smooth" })
+            document
+              .getElementById("countdown")
+              ?.scrollIntoView({ behavior: "smooth" })
           }
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          initial={{ opacity: 0 }}
+          animate={ready ? { opacity: 1, y: [0, 10, 0] } : { opacity: 0 }}
+          transition={{
+            delay: TOTAL_END + 0.5,
+            duration: 2,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
           aria-label="Прокрутить вниз"
         >
           <ChevronDown size={32} />
         </motion.button>
       </div>
     </section>
-  );
+  )
 }

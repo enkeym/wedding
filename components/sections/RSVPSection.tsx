@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, AnimatePresence } from "framer-motion";
+import { PartyPopper, HeartCrack, Heart } from "lucide-react";
 import { rsvpSchema, type RSVPFormData } from "@/lib/schema";
 import { formatPhoneMask } from "@/lib/utils";
 import { DIETARY_OPTIONS } from "@/lib/constants";
@@ -59,8 +60,8 @@ export default function RSVPSection() {
   };
 
   const inputClasses =
-    "w-full px-4 py-3 bg-white/80 border border-gold/20 rounded-lg font-body text-chocolate placeholder:text-warm/50 focus:outline-none focus:border-gold/50 focus:ring-1 focus:ring-gold/20 transition-colors";
-  const labelClasses = "block text-sm font-body text-warm mb-1.5";
+    "w-full px-4 py-3 bg-leaf/30 border border-sage/30 rounded-lg font-body text-cream placeholder:text-moss/50 focus:outline-none focus:border-sage/60 focus:ring-1 focus:ring-sage/30 transition-colors";
+  const labelClasses = "block text-sm font-body text-moss mb-1.5";
   const errorClasses = "text-rose text-xs mt-1 font-body";
 
   const conditionalFieldVariants = {
@@ -76,25 +77,29 @@ export default function RSVPSection() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 1.0, ease: "easeOut" }}
           >
             {status === "success-yes" ? (
               <>
-                <p className="text-4xl mb-4">🥂✨</p>
-                <h2 className="font-heading italic text-3xl md:text-4xl text-chocolate mb-4">
+                <div className="flex justify-center gap-2 mb-4">
+                  <PartyPopper className="text-sage" size={32} />
+                </div>
+                <h2 className="font-heading text-3xl md:text-4xl text-cream mb-4">
                   Ура!
                 </h2>
-                <p className="text-warm font-body text-lg">
+                <p className="text-moss font-body text-lg">
                   Мы так рады, что Вы будете с нами!
                 </p>
               </>
             ) : (
               <>
-                <p className="text-4xl mb-4">💔</p>
-                <h2 className="font-heading italic text-3xl md:text-4xl text-chocolate mb-4">
+                <div className="flex justify-center mb-4">
+                  <HeartCrack className="text-rose" size={32} />
+                </div>
+                <h2 className="font-heading text-3xl md:text-4xl text-cream mb-4">
                   Нам будет Вас не хватать
                 </h2>
-                <p className="text-warm font-body text-lg">
+                <p className="text-moss font-body text-lg">
                   Мы обязательно поделимся с Вами фотографиями!
                 </p>
               </>
@@ -110,26 +115,26 @@ export default function RSVPSection() {
     <section className="py-20 md:py-32 px-6">
       <div className="max-w-xl mx-auto">
         <motion.h2
-          className="font-heading italic text-3xl md:text-5xl text-chocolate text-center mb-4"
-          initial={{ opacity: 0, y: 20 }}
+          className="font-heading text-3xl md:text-5xl text-cream text-center mb-4"
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 1.0, ease: "easeOut" }}
         >
           Ждём Вашего ответа
         </motion.h2>
 
         <motion.p
-          className="text-center text-warm font-body mb-12 leading-relaxed"
+          className="text-center text-moss font-body mb-12 leading-relaxed"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
+          transition={{ delay: 0.3, duration: 0.8 }}
         >
           Пожалуйста, подтвердите своё присутствие,
           заполнив форму ниже. Это поможет нам
           подготовить всё наилучшим образом
-          для каждого гостя 🤍
+          для каждого гостя.
         </motion.p>
 
         <motion.form
@@ -138,9 +143,8 @@ export default function RSVPSection() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          transition={{ duration: 0.9, delay: 0.4, ease: "easeOut" }}
         >
-          {/* Name fields */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -164,7 +168,6 @@ export default function RSVPSection() {
             </motion.div>
           </div>
 
-          {/* Phone */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -182,7 +185,6 @@ export default function RSVPSection() {
             {errors.phone && <p className={errorClasses}>{errors.phone.message}</p>}
           </motion.div>
 
-          {/* Attending */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -194,23 +196,23 @@ export default function RSVPSection() {
               <label
                 className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
                   attending === "yes"
-                    ? "border-gold bg-gold/10"
-                    : "border-gold/20 bg-white/60 hover:border-gold/40"
+                    ? "border-sage bg-sage/15"
+                    : "border-sage/20 bg-leaf/20 hover:border-sage/40"
                 }`}
               >
                 <input
                   type="radio"
                   value="yes"
                   {...register("attending")}
-                  className="accent-gold"
+                  className="accent-sage"
                 />
-                <span className="font-body text-sm text-chocolate">Да, с радостью буду! 🥂</span>
+                <span className="font-body text-sm text-cream">Да, с радостью буду!</span>
               </label>
               <label
                 className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
                   attending === "no"
-                    ? "border-rose bg-rose/10"
-                    : "border-gold/20 bg-white/60 hover:border-gold/40"
+                    ? "border-rose bg-rose/15"
+                    : "border-sage/20 bg-leaf/20 hover:border-sage/40"
                 }`}
               >
                 <input
@@ -219,13 +221,12 @@ export default function RSVPSection() {
                   {...register("attending")}
                   className="accent-rose"
                 />
-                <span className="font-body text-sm text-chocolate">К сожалению, не смогу 😔</span>
+                <span className="font-body text-sm text-cream">К сожалению, не смогу</span>
               </label>
             </div>
             {errors.attending && <p className={errorClasses}>{errors.attending.message}</p>}
           </motion.div>
 
-          {/* Conditional fields when attending === "yes" */}
           <AnimatePresence>
             {attending === "yes" && (
               <motion.div
@@ -234,9 +235,8 @@ export default function RSVPSection() {
                 initial="hidden"
                 animate="visible"
                 exit="hidden"
-                transition={{ duration: 0.4 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
               >
-                {/* Guest count */}
                 <div>
                   <label className={labelClasses}>Сколько Вас будет? (включая Вас)</label>
                   <input
@@ -249,38 +249,36 @@ export default function RSVPSection() {
                   {errors.guestCount && <p className={errorClasses}>{errors.guestCount.message}</p>}
                 </div>
 
-                {/* Dietary */}
                 <div>
                   <label className={labelClasses}>Особенности питания</label>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {DIETARY_OPTIONS.map((option) => (
                       <label
                         key={option}
-                        className="flex items-center gap-2 p-2 rounded-lg border border-gold/20 bg-white/60 hover:border-gold/40 cursor-pointer transition-colors"
+                        className="flex items-center gap-2 p-2 rounded-lg border border-sage/20 bg-leaf/20 hover:border-sage/40 cursor-pointer transition-colors"
                       >
                         <input
                           type="checkbox"
                           value={option}
                           {...register("dietary")}
-                          className="accent-gold"
+                          className="accent-sage"
                         />
-                        <span className="text-xs font-body text-chocolate">{option}</span>
+                        <span className="text-xs font-body text-cream">{option}</span>
                       </label>
                     ))}
                   </div>
                 </div>
 
-                {/* Children */}
                 <div>
                   <label className={labelClasses}>Будете ли Вы с детьми?</label>
                   <div className="flex gap-3">
-                    <label className="flex items-center gap-2 p-2 px-4 rounded-lg border border-gold/20 bg-white/60 hover:border-gold/40 cursor-pointer transition-colors">
-                      <input type="radio" value="yes" {...register("hasChildren")} className="accent-gold" />
-                      <span className="text-sm font-body text-chocolate">Да</span>
+                    <label className="flex items-center gap-2 p-2 px-4 rounded-lg border border-sage/20 bg-leaf/20 hover:border-sage/40 cursor-pointer transition-colors">
+                      <input type="radio" value="yes" {...register("hasChildren")} className="accent-sage" />
+                      <span className="text-sm font-body text-cream">Да</span>
                     </label>
-                    <label className="flex items-center gap-2 p-2 px-4 rounded-lg border border-gold/20 bg-white/60 hover:border-gold/40 cursor-pointer transition-colors">
-                      <input type="radio" value="no" {...register("hasChildren")} className="accent-gold" />
-                      <span className="text-sm font-body text-chocolate">Нет</span>
+                    <label className="flex items-center gap-2 p-2 px-4 rounded-lg border border-sage/20 bg-leaf/20 hover:border-sage/40 cursor-pointer transition-colors">
+                      <input type="radio" value="no" {...register("hasChildren")} className="accent-sage" />
+                      <span className="text-sm font-body text-cream">Нет</span>
                     </label>
                   </div>
                 </div>
@@ -297,31 +295,29 @@ export default function RSVPSection() {
                       <label className={labelClasses}>Сколько детей?</label>
                       <input
                         type="number"
-                    min={1}
-                    max={10}
-                    {...register("childrenCount", { valueAsNumber: true })}
-                    className={`${inputClasses} max-w-32`}
+                        min={1}
+                        max={10}
+                        {...register("childrenCount", { valueAsNumber: true })}
+                        className={`${inputClasses} max-w-32`}
                       />
                     </motion.div>
                   )}
                 </AnimatePresence>
 
-                {/* Transfer */}
                 <div>
                   <label className={labelClasses}>Нужен ли Вам трансфер?</label>
                   <div className="flex flex-col sm:flex-row gap-3">
-                    <label className="flex items-center gap-2 p-2 px-4 rounded-lg border border-gold/20 bg-white/60 hover:border-gold/40 cursor-pointer transition-colors">
-                      <input type="radio" value="yes" {...register("needsTransfer")} className="accent-gold" />
-                      <span className="text-sm font-body text-chocolate">Да, от метро</span>
+                    <label className="flex items-center gap-2 p-2 px-4 rounded-lg border border-sage/20 bg-leaf/20 hover:border-sage/40 cursor-pointer transition-colors">
+                      <input type="radio" value="yes" {...register("needsTransfer")} className="accent-sage" />
+                      <span className="text-sm font-body text-cream">Да, от метро</span>
                     </label>
-                    <label className="flex items-center gap-2 p-2 px-4 rounded-lg border border-gold/20 bg-white/60 hover:border-gold/40 cursor-pointer transition-colors">
-                      <input type="radio" value="no" {...register("needsTransfer")} className="accent-gold" />
-                      <span className="text-sm font-body text-chocolate">Нет, приеду сам(а)</span>
+                    <label className="flex items-center gap-2 p-2 px-4 rounded-lg border border-sage/20 bg-leaf/20 hover:border-sage/40 cursor-pointer transition-colors">
+                      <input type="radio" value="no" {...register("needsTransfer")} className="accent-sage" />
+                      <span className="text-sm font-body text-cream">Нет, приеду сам(а)</span>
                     </label>
                   </div>
                 </div>
 
-                {/* Wishes */}
                 <div>
                   <label className={labelClasses}>Ваши пожелания или вопросы</label>
                   <textarea
@@ -334,22 +330,24 @@ export default function RSVPSection() {
             )}
           </AnimatePresence>
 
-          {/* Submit */}
           <motion.button
             type="submit"
             disabled={status === "loading"}
-            className="w-full py-3.5 bg-gold text-white font-body font-medium rounded-lg hover:bg-gold-light transition-colors disabled:opacity-60"
+            className="w-full py-3.5 bg-sage text-cream font-body font-medium rounded-lg hover:bg-sage/80 transition-colors disabled:opacity-60"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
             {status === "loading" ? (
               <motion.span
-                className="inline-block w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
+                className="inline-block w-5 h-5 border-2 border-cream/30 border-t-cream rounded-full"
                 animate={{ rotate: 360 }}
                 transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
               />
             ) : (
-              "Отправить ответ 💌"
+              <span className="inline-flex items-center gap-2">
+                Отправить ответ
+                <Heart size={16} fill="currentColor" />
+              </span>
             )}
           </motion.button>
 
