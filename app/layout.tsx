@@ -30,10 +30,10 @@ export const metadata: Metadata = {
     type: "video.other",
     videos: [
       {
-        url: "/videos/hero-bg.mp4",
+        url: "/videos/hero-bg.webm",
         width: 1280,
         height: 720,
-        type: "video/mp4",
+        type: "video/webm",
       },
     ],
     images: ["/images/og-image.jpg"],
@@ -44,9 +44,9 @@ export const metadata: Metadata = {
     description: "Присоединяйтесь к нашему торжеству 27 июня 2026 в Москве",
   },
   other: {
-    "og:video:url": "/videos/hero-bg.mp4",
-    "og:video:secure_url": "/videos/hero-bg.mp4",
-    "og:video:type": "video/mp4",
+    "og:video:url": "/videos/hero-bg.webm",
+    "og:video:secure_url": "/videos/hero-bg.webm",
+    "og:video:type": "video/webm",
     "og:video:width": "1280",
     "og:video:height": "720",
   },

@@ -20,21 +20,26 @@ const paragraphs = [
 
 const GREETING_DELAY = 0.5
 const GREETING_DURATION = 2
-const PARAGRAPH_DURATION = 2
+const PARAGRAPH_DURATION = 4
 const PARAGRAPH_GAP = 0.1
 
 function getParagraphDelay(index: number) {
-  return GREETING_DELAY + GREETING_DURATION + 0.3 + index * (PARAGRAPH_DURATION + PARAGRAPH_GAP)
+  return (
+    GREETING_DELAY +
+    GREETING_DURATION +
+    0.3 +
+    index * (PARAGRAPH_DURATION + PARAGRAPH_GAP)
+  )
 }
 
 const TOTAL_END =
-  getParagraphDelay(paragraphs.length - 1) + PARAGRAPH_DURATION + 0.3
+  getParagraphDelay(paragraphs.length - 1) + PARAGRAPH_DURATION + 0.5
 
 export default function HeroSection({ ready = false }: { ready?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start start", "end start"],
+    offset: ["start start", "end start"]
   })
 
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"])
@@ -42,7 +47,10 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
   const overlayOpacity = useTransform(scrollYProgress, [0, 0.5], [0.7, 0.85])
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section
+      ref={sectionRef}
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+    >
       <motion.div
         className="absolute inset-0"
         style={{ y: bgY }}
@@ -50,15 +58,21 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
         animate={{ scale: 1 }}
         transition={{ duration: 10, ease: "easeOut" }}
       >
-        <video
-          src="/videos/hero-bg.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          className="absolute inset-0 w-full h-full object-cover object-[center_25%]"
-        />
+        {ready && (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="none"
+            onCanPlay={(e) => {
+              e.currentTarget.style.opacity = "1"
+            }}
+            className="absolute inset-0 w-full h-full object-cover object-[center_25%] opacity-0 transition-opacity duration-1000"
+          >
+            <source src="/videos/hero-bg.webm" type="video/webm" />
+          </video>
+        )}
       </motion.div>
 
       <motion.div

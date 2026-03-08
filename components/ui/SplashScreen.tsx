@@ -112,23 +112,27 @@ export default function SplashScreen({
             />
           </svg>
 
-          <motion.p
+          <p
             className="font-script text-gold text-3xl md:text-5xl mt-2 tracking-wide"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 3.5, duration: 1.0, ease: "easeOut" }}
+            style={{
+              opacity: 0,
+              willChange: "transform, opacity",
+              animation: "splashFadeUp 1s ease-out 3.5s forwards"
+            }}
           >
             {COUPLE.groom} &amp; {COUPLE.bride}
-          </motion.p>
+          </p>
 
-          <motion.p
+          <p
             className="font-heading text-gold-light text-lg md:text-xl tracking-widest mt-3"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 4.2, duration: 0.8, ease: "easeOut" }}
+            style={{
+              opacity: 0,
+              willChange: "transform, opacity",
+              animation: "splashFadeUp 0.8s ease-out 4.2s forwards"
+            }}
           >
             27 июня 2026
-          </motion.p>
+          </p>
         </motion.div>
       )}
     </AnimatePresence>
