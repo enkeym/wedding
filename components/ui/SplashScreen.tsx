@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { COUPLE } from "@/lib/constants";
 
 const GOLD = "#D4AF37";
 const GOLD_LIGHT = "#E8D5A3";
@@ -99,12 +100,12 @@ export default function SplashScreen({ onComplete }: { onComplete?: () => void }
           </svg>
 
           <motion.p
-            className="font-script text-gold text-4xl md:text-5xl mt-2 tracking-wide"
+            className="font-script text-gold text-3xl md:text-5xl mt-2 tracking-wide"
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 3.5, duration: 1.0, ease: "easeOut" }}
           >
-            И &amp; Л
+            {COUPLE.groom} &amp; {COUPLE.bride}
           </motion.p>
 
           <motion.p
