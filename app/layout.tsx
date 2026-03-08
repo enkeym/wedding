@@ -17,11 +17,12 @@ const greatVibes = Great_Vibes({
   display: "swap"
 })
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL ??
+  "https://wedding-igor-and-lubov.vercel.app"
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_BASE_URL ??
-      "https://wedding-igor-and-lubov.vercel.app/"
-  ),
+  metadataBase: new URL(BASE_URL),
   title: "Свадьба Игоря и Любови — 27 июня 2026",
   description:
     "Приглашение на свадьбу. Мы будем счастливы разделить этот день с Вами!",
@@ -31,25 +32,34 @@ export const metadata: Metadata = {
     type: "video.other",
     videos: [
       {
-        url: "/videos/hero-bg.webm",
+        url: `${BASE_URL}/videos/hero-bg.mp4`,
+        secureUrl: `${BASE_URL}/videos/hero-bg.mp4`,
         width: 1280,
-        height: 720,
-        type: "video/webm"
+        height: 2276,
+        type: "video/mp4"
       }
     ],
-    images: ["/images/og-image.jpg"]
+    images: [
+      {
+        url: `${BASE_URL}/images/hero-bg.jpg`,
+        width: 1280,
+        height: 2276,
+        alt: "Свадьба Игоря и Любови"
+      }
+    ]
   },
   twitter: {
     card: "player",
     title: "Вы приглашены на свадьбу Игоря & Любови!",
-    description: "Присоединяйтесь к нашему торжеству 27 июня 2026 в Москве"
-  },
-  other: {
-    "og:video:url": "/videos/hero-bg.webm",
-    "og:video:secure_url": "/videos/hero-bg.webm",
-    "og:video:type": "video/webm",
-    "og:video:width": "1280",
-    "og:video:height": "720"
+    description: "Присоединяйтесь к нашему торжеству 27 июня 2026 в Москве",
+    players: [
+      {
+        playerUrl: `${BASE_URL}/videos/hero-bg.mp4`,
+        streamUrl: `${BASE_URL}/videos/hero-bg.mp4`,
+        width: 1280,
+        height: 2276
+      }
+    ]
   }
 }
 
