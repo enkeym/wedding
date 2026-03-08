@@ -1,7 +1,6 @@
 "use client"
 
 import { useRef } from "react"
-import Image from "next/image"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { ChevronDown, Heart } from "lucide-react"
 import MonogramLogo from "@/components/ui/MonogramLogo"
@@ -40,7 +39,7 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
 
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"])
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -60])
-  const overlayOpacity = useTransform(scrollYProgress, [0, 0.5], [0.75, 0.9])
+  const overlayOpacity = useTransform(scrollYProgress, [0, 0.5], [0.7, 0.85])
 
   return (
     <section ref={sectionRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -51,18 +50,19 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
         animate={{ scale: 1 }}
         transition={{ duration: 10, ease: "easeOut" }}
       >
-        <Image
-          src="/images/hero-bg.jpg"
-          alt="Свадебный фон"
-          fill
-          className="object-cover"
-          priority
-          quality={85}
+        <video
+          src="/videos/hero-bg.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="absolute inset-0 w-full h-full object-cover object-[center_25%]"
         />
       </motion.div>
 
       <motion.div
-        className="absolute inset-0 bg-gradient-to-b from-forest/85 via-forest/65 to-forest/85"
+        className="absolute inset-0 bg-gradient-to-b from-forest/70 via-forest/50 to-forest/75"
         style={{ opacity: overlayOpacity }}
       />
 

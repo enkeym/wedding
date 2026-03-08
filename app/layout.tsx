@@ -18,13 +18,37 @@ const greatVibes = Great_Vibes({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_BASE_URL ?? "https://example.com"
+  ),
   title: "Свадьба Игоря и Любови — 27 июня 2026",
   description:
     "Приглашение на свадьбу. Мы будем счастливы разделить этот день с Вами!",
   openGraph: {
     title: "Вы приглашены на свадьбу Игоря & Любови!",
     description: "Присоединяйтесь к нашему торжеству 27 июня 2026 в Москве",
+    type: "video.other",
+    videos: [
+      {
+        url: "/videos/hero-bg.mp4",
+        width: 1280,
+        height: 720,
+        type: "video/mp4",
+      },
+    ],
     images: ["/images/og-image.jpg"],
+  },
+  twitter: {
+    card: "player",
+    title: "Вы приглашены на свадьбу Игоря & Любови!",
+    description: "Присоединяйтесь к нашему торжеству 27 июня 2026 в Москве",
+  },
+  other: {
+    "og:video:url": "/videos/hero-bg.mp4",
+    "og:video:secure_url": "/videos/hero-bg.mp4",
+    "og:video:type": "video/mp4",
+    "og:video:width": "1280",
+    "og:video:height": "720",
   },
 };
 
