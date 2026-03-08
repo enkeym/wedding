@@ -32,10 +32,10 @@ export const metadata: Metadata = {
     type: "video.other",
     videos: [
       {
-        url: `${BASE_URL}/videos/hero-bg.mp4`,
-        secureUrl: `${BASE_URL}/videos/hero-bg.mp4`,
-        width: 1280,
-        height: 2276,
+        url: `${BASE_URL}/videos/og-preview.mp4`,
+        secureUrl: `${BASE_URL}/videos/og-preview.mp4`,
+        width: 480,
+        height: 854,
         type: "video/mp4"
       }
     ],
@@ -54,10 +54,10 @@ export const metadata: Metadata = {
     description: "Присоединяйтесь к нашему торжеству 27 июня 2026 в Москве",
     players: [
       {
-        playerUrl: `${BASE_URL}/videos/hero-bg.mp4`,
-        streamUrl: `${BASE_URL}/videos/hero-bg.mp4`,
-        width: 1280,
-        height: 2276
+        playerUrl: `${BASE_URL}/videos/og-preview.mp4`,
+        streamUrl: `${BASE_URL}/videos/og-preview.mp4`,
+        width: 480,
+        height: 854
       }
     ]
   }
