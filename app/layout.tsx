@@ -29,37 +29,21 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Вы приглашены на свадьбу Игоря & Любови!",
     description: "Присоединяйтесь к нашему торжеству 27 июня 2026 в Москве",
-    type: "video.other",
-    videos: [
-      {
-        url: `${BASE_URL}/videos/og-preview.mp4`,
-        secureUrl: `${BASE_URL}/videos/og-preview.mp4`,
-        width: 480,
-        height: 854,
-        type: "video/mp4"
-      }
-    ],
+    type: "website",
     images: [
       {
-        url: `${BASE_URL}/images/hero-bg.jpg`,
-        width: 1280,
-        height: 2276,
+        url: `${BASE_URL}/images/og-preview.gif`,
+        width: 320,
+        height: 569,
         alt: "Свадьба Игоря и Любови"
       }
     ]
   },
   twitter: {
-    card: "player",
+    card: "summary_large_image",
     title: "Вы приглашены на свадьбу Игоря & Любови!",
     description: "Присоединяйтесь к нашему торжеству 27 июня 2026 в Москве",
-    players: [
-      {
-        playerUrl: `${BASE_URL}/videos/og-preview.mp4`,
-        streamUrl: `${BASE_URL}/videos/og-preview.mp4`,
-        width: 480,
-        height: 854
-      }
-    ]
+    images: [`${BASE_URL}/images/og-preview.gif`]
   }
 }
 
