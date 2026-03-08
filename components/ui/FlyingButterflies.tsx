@@ -1,26 +1,159 @@
-"use client";
+"use client"
 
-import { useMemo } from "react";
+import { useMemo } from "react"
 
 const BUTTERFLY_CONFIGS = [
-  { color: "#4A7A56", wingColor: "#8BAF8B", startX: 15, startY: 30 },
-  { color: "#8BAF8B", wingColor: "#FDF5E8", startX: 70, startY: 50 },
-  { color: "#2D5A3D", wingColor: "#4A7A56", startX: 40, startY: 20 },
-  { color: "#F0E6D8", wingColor: "#8BAF8B", startX: 85, startY: 65 },
-];
+  { startX: 15, startY: 30 },
+  { startX: 70, startY: 50 },
+  { startX: 40, startY: 20 },
+  { startX: 85, startY: 65 }
+]
 
-function ButterflySVG({ color, wingColor }: { color: string; wingColor: string }) {
+const UPPER_COLORS = [
+  "#8BAF8B",
+  "#E8D5A3",
+  "#F0E6D8",
+  "#FDF5E8",
+  "#E8D5A3",
+  "#8BAF8B"
+]
+const LOWER_COLORS = [
+  "#4A7A56",
+  "#D4AF37",
+  "#F0E6D8",
+  "#8BAF8B",
+  "#E8D5A3",
+  "#4A7A56"
+]
+const BODY_COLORS = [
+  "#2D5A3D",
+  "#D4AF37",
+  "#4A7A56",
+  "#8BAF8B",
+  "#D4AF37",
+  "#2D5A3D"
+]
+
+function ButterflySVG({ id }: { id: number }) {
+  const dur = "8s"
+  const begin = `${-id * 1.5}s`
+
   return (
-    <svg width="28" height="20" viewBox="0 0 28 20" fill="none">
-      <ellipse cx="8" cy="8" rx="7" ry="5" fill={wingColor} opacity="0.6" className="butterfly-wing-left" />
-      <ellipse cx="20" cy="8" rx="7" ry="5" fill={wingColor} opacity="0.6" className="butterfly-wing-right" />
-      <ellipse cx="6" cy="14" rx="5" ry="3.5" fill={color} opacity="0.5" className="butterfly-wing-left" />
-      <ellipse cx="22" cy="14" rx="5" ry="3.5" fill={color} opacity="0.5" className="butterfly-wing-right" />
-      <line x1="14" y1="3" x2="14" y2="18" stroke={color} strokeWidth="1.2" strokeLinecap="round" />
-      <line x1="14" y1="3" x2="11" y2="0" stroke={color} strokeWidth="0.7" strokeLinecap="round" />
-      <line x1="14" y1="3" x2="17" y2="0" stroke={color} strokeWidth="0.7" strokeLinecap="round" />
+    <svg width="52" height="38" viewBox="0 0 28 20" fill="none">
+      <ellipse
+        cx="8"
+        cy="8"
+        rx="7"
+        ry="5"
+        opacity="0.7"
+        className="butterfly-wing-left"
+      >
+        <animate
+          attributeName="fill"
+          values={UPPER_COLORS.join(";")}
+          dur={dur}
+          begin={begin}
+          repeatCount="indefinite"
+        />
+      </ellipse>
+      <ellipse
+        cx="20"
+        cy="8"
+        rx="7"
+        ry="5"
+        opacity="0.7"
+        className="butterfly-wing-right"
+      >
+        <animate
+          attributeName="fill"
+          values={UPPER_COLORS.join(";")}
+          dur={dur}
+          begin={begin}
+          repeatCount="indefinite"
+        />
+      </ellipse>
+      <ellipse
+        cx="6"
+        cy="14"
+        rx="5"
+        ry="3.5"
+        opacity="0.6"
+        className="butterfly-wing-left"
+      >
+        <animate
+          attributeName="fill"
+          values={LOWER_COLORS.join(";")}
+          dur={dur}
+          begin={begin}
+          repeatCount="indefinite"
+        />
+      </ellipse>
+      <ellipse
+        cx="22"
+        cy="14"
+        rx="5"
+        ry="3.5"
+        opacity="0.6"
+        className="butterfly-wing-right"
+      >
+        <animate
+          attributeName="fill"
+          values={LOWER_COLORS.join(";")}
+          dur={dur}
+          begin={begin}
+          repeatCount="indefinite"
+        />
+      </ellipse>
+      <line
+        x1="14"
+        y1="3"
+        x2="14"
+        y2="18"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      >
+        <animate
+          attributeName="stroke"
+          values={BODY_COLORS.join(";")}
+          dur={dur}
+          begin={begin}
+          repeatCount="indefinite"
+        />
+      </line>
+      <line
+        x1="14"
+        y1="3"
+        x2="11"
+        y2="0"
+        strokeWidth="0.7"
+        strokeLinecap="round"
+      >
+        <animate
+          attributeName="stroke"
+          values={BODY_COLORS.join(";")}
+          dur={dur}
+          begin={begin}
+          repeatCount="indefinite"
+        />
+      </line>
+      <line
+        x1="14"
+        y1="3"
+        x2="17"
+        y2="0"
+        strokeWidth="0.7"
+        strokeLinecap="round"
+      >
+        <animate
+          attributeName="stroke"
+          values={BODY_COLORS.join(";")}
+          dur={dur}
+          begin={begin}
+          repeatCount="indefinite"
+        />
+      </line>
     </svg>
-  );
+  )
 }
 
 export default function FlyingButterflies() {
@@ -31,9 +164,9 @@ export default function FlyingButterflies() {
       flyDurationX: 28 + i * 9,
       flyDurationY: 34 + i * 7,
       flapDuration: 0.5 + i * 0.08,
-      scale: 0.8 + (i % 3) * 0.3,
-    }));
-  }, []);
+      scale: 1.1 + (i % 3) * 0.35
+    }))
+  }, [])
 
   return (
     <>
@@ -113,7 +246,7 @@ export default function FlyingButterflies() {
             style={{
               left: `${b.startX}%`,
               top: `${b.startY}%`,
-              animation: `butterflyX${b.id} ${b.flyDurationX}s ease-in-out infinite`,
+              animation: `butterflyX${b.id} ${b.flyDurationX}s ease-in-out infinite`
             }}
           >
             <div
@@ -121,14 +254,14 @@ export default function FlyingButterflies() {
                 animation: `butterflyY${b.id} ${b.flyDurationY}s ease-in-out infinite`,
                 opacity: 0.6,
                 transform: `scale(${b.scale})`,
-                ["--flap-dur" as string]: `${b.flapDuration}s`,
+                ["--flap-dur" as string]: `${b.flapDuration}s`
               }}
             >
-              <ButterflySVG color={b.color} wingColor={b.wingColor} />
+              <ButterflySVG id={b.id} />
             </div>
           </div>
         ))}
       </div>
     </>
-  );
+  )
 }

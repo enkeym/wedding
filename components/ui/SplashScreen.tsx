@@ -1,24 +1,24 @@
-"use client";
+"use client"
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { COUPLE } from "@/lib/constants";
+import { useState, useEffect } from "react"
+import { motion, AnimatePresence } from "framer-motion"
+import { COUPLE } from "@/lib/constants"
 
-const GOLD = "#D4AF37";
-const GOLD_LIGHT = "#E8D5A3";
-const RING_RADIUS = 44;
-const CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+const GOLD = "#D4AF37"
+const GOLD_LIGHT = "#E8D5A3"
+const RING_RADIUS = 44
+const CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS
 
 function Ring({
   cx,
   cy,
   delay,
-  drawDuration,
+  drawDuration
 }: {
-  cx: number;
-  cy: number;
-  delay: number;
-  drawDuration: number;
+  cx: number
+  cy: number
+  delay: number
+  drawDuration: number
 }) {
   return (
     <motion.circle
@@ -35,16 +35,20 @@ function Ring({
       transition={{ delay, duration: drawDuration, ease: [0.4, 0, 0.2, 1] }}
       filter="url(#glow)"
     />
-  );
+  )
 }
 
-export default function SplashScreen({ onComplete }: { onComplete?: () => void }) {
-  const [show, setShow] = useState(true);
+export default function SplashScreen({
+  onComplete
+}: {
+  onComplete?: () => void
+}) {
+  const [show, setShow] = useState(true)
 
   useEffect(() => {
-    const timer = setTimeout(() => setShow(false), 5500);
-    return () => clearTimeout(timer);
-  }, []);
+    const timer = setTimeout(() => setShow(false), 5500)
+    return () => clearTimeout(timer)
+  }, [])
 
   return (
     <AnimatePresence onExitComplete={onComplete}>
@@ -59,7 +63,13 @@ export default function SplashScreen({ onComplete }: { onComplete?: () => void }
             className="w-[260px] md:w-[380px] h-auto overflow-visible"
           >
             <defs>
-              <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient
+                id="ringGradient"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
                 <stop offset="0%" stopColor={GOLD_LIGHT} />
                 <stop offset="50%" stopColor={GOLD} />
                 <stop offset="100%" stopColor={GOLD_LIGHT} />
@@ -90,7 +100,10 @@ export default function SplashScreen({ onComplete }: { onComplete?: () => void }
             </motion.g>
 
             <motion.line
-              x1="95" y1="115" x2="145" y2="115"
+              x1="95"
+              y1="115"
+              x2="145"
+              y2="115"
               stroke={GOLD}
               strokeWidth="0.5"
               initial={{ pathLength: 0, opacity: 0 }}
@@ -119,5 +132,5 @@ export default function SplashScreen({ onComplete }: { onComplete?: () => void }
         </motion.div>
       )}
     </AnimatePresence>
-  );
+  )
 }
