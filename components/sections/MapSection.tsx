@@ -23,7 +23,7 @@ export default function MapSection() {
     <section className="py-20 md:py-32 px-6">
       <div className="max-w-4xl mx-auto">
         <motion.h2
-          className="font-heading text-3xl md:text-5xl text-cream text-center mb-16"
+          className="font-heading text-4xl md:text-6xl text-cream text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -62,19 +62,19 @@ export default function MapSection() {
 
               <div className="p-5 md:p-6">
                 <div className="flex items-center gap-2 mb-2">
-                  <MapPin className="text-sage" size={18} />
-                  <span className="font-heading text-lg text-sage">{loc.label}</span>
+                  <MapPin className="text-gold" size={18} />
+                  <span className="font-heading text-lg text-gold">{loc.label}</span>
                 </div>
                 <h3 className="font-heading text-xl text-cream mb-1">{loc.name}</h3>
-                <p className="text-sm text-moss font-body mb-1">{loc.address}</p>
-                <p className="text-sm text-moss font-body mb-4">
+                <p className="text-base text-gold-light font-body mb-1">{loc.address}</p>
+                <p className="text-base text-gold-light font-body mb-4">
                   Начало в {loc.time}
                 </p>
                 <motion.a
                   href={loc.yandexMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-sage/15 text-sage border border-sage/30 rounded-full text-sm font-body hover:bg-sage/25 transition-colors duration-300"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-sage/15 text-gold border border-sage/30 rounded-full text-sm font-body hover:bg-sage/25 transition-colors duration-300"
                   whileHover={{ scale: 1.03, transition: { duration: 0.3 } }}
                 >
                   Открыть в Яндекс.Картах

@@ -8,9 +8,11 @@
   --color-petal: #f0e6d8;
   --color-rose: #c97070;
   --color-leaf: #2d5a3d;
+  --color-gold: #D4AF37;
+  --color-gold-light: #E8D5A3;
 
-  --font-heading: var(--font-cormorant);
-  --font-body: var(--font-cormorant);
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-playfair);
   --font-script: var(--font-great-vibes);
 }
 

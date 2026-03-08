@@ -1,63 +1,39 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence, useMotionValue, useTransform, animate } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
-function PenLetter({
-  children,
+const GOLD = "#D4AF37";
+const GOLD_LIGHT = "#E8D5A3";
+const RING_RADIUS = 44;
+const CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
+function Ring({
+  cx,
+  cy,
   delay,
   drawDuration,
-  fontSize,
-  x,
-  color,
 }: {
-  children: string;
+  cx: number;
+  cy: number;
   delay: number;
   drawDuration: number;
-  fontSize: string;
-  x: number;
-  color: string;
 }) {
-  const textRef = useRef<SVGTextElement>(null);
-  const [length, setLength] = useState(600);
-  const progress = useMotionValue(0);
-  const dashOffset = useTransform(progress, [0, 1], [length, 0]);
-  const fillOpacity = useTransform(progress, [0.85, 1], [0, 1]);
-
-  useEffect(() => {
-    if (textRef.current) {
-      const totalLen = textRef.current.getComputedTextLength() * 3.5;
-      setLength(totalLen);
-    }
-  }, []);
-
-  useEffect(() => {
-    const controls = animate(progress, 1, {
-      delay,
-      duration: drawDuration,
-      ease: [0.3, 0, 0.3, 1],
-    });
-    return () => controls.stop();
-  }, [delay, drawDuration, progress]);
-
   return (
-    <motion.text
-      ref={textRef}
-      x={x}
-      y="80"
-      fontSize={fontSize}
-      fontFamily="var(--font-great-vibes), cursive"
-      stroke={color}
-      strokeWidth="1.5"
-      fill={color}
-      style={{
-        strokeDasharray: length,
-        strokeDashoffset: dashOffset,
-        fillOpacity,
-      }}
-    >
-      {children}
-    </motion.text>
+    <motion.circle
+      cx={cx}
+      cy={cy}
+      r={RING_RADIUS}
+      fill="none"
+      stroke="url(#ringGradient)"
+      strokeWidth="4"
+      strokeLinecap="round"
+      strokeDasharray={CIRCUMFERENCE}
+      initial={{ strokeDashoffset: CIRCUMFERENCE }}
+      animate={{ strokeDashoffset: 0 }}
+      transition={{ delay, duration: drawDuration, ease: [0.4, 0, 0.2, 1] }}
+      filter="url(#glow)"
+    />
   );
 }
 
@@ -65,7 +41,7 @@ export default function SplashScreen({ onComplete }: { onComplete?: () => void }
   const [show, setShow] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setShow(false), 6500);
+    const timer = setTimeout(() => setShow(false), 5500);
     return () => clearTimeout(timer);
   }, []);
 
@@ -75,28 +51,67 @@ export default function SplashScreen({ onComplete }: { onComplete?: () => void }
         <motion.div
           className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-forest overflow-hidden"
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.2, ease: "easeInOut" }}
+          transition={{ duration: 1.0, ease: "easeInOut" }}
         >
           <svg
-            viewBox="0 0 360 110"
-            className="w-[300px] md:w-[420px] h-auto overflow-visible"
+            viewBox="0 0 240 140"
+            className="w-[260px] md:w-[380px] h-auto overflow-visible"
           >
-            <PenLetter delay={0.4} drawDuration={2.0} fontSize="90" x={20} color="#4A7A56">
-              И
-            </PenLetter>
-            <PenLetter delay={2.2} drawDuration={1.2} fontSize="60" x={140} color="#8BAF8B">
-              &amp;
-            </PenLetter>
-            <PenLetter delay={3.2} drawDuration={1.8} fontSize="90" x={220} color="#4A7A56">
-              Л
-            </PenLetter>
+            <defs>
+              <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor={GOLD_LIGHT} />
+                <stop offset="50%" stopColor={GOLD} />
+                <stop offset="100%" stopColor={GOLD_LIGHT} />
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <motion.g
+              initial={{ x: 30 }}
+              animate={{ x: 0 }}
+              transition={{ delay: 2.0, duration: 1.2, ease: [0.4, 0, 0.2, 1] }}
+            >
+              <Ring cx={90} cy={65} delay={0.3} drawDuration={1.5} />
+            </motion.g>
+
+            <motion.g
+              initial={{ x: -30 }}
+              animate={{ x: 0 }}
+              transition={{ delay: 2.0, duration: 1.2, ease: [0.4, 0, 0.2, 1] }}
+            >
+              <Ring cx={150} cy={65} delay={0.8} drawDuration={1.5} />
+            </motion.g>
+
+            <motion.line
+              x1="95" y1="115" x2="145" y2="115"
+              stroke={GOLD}
+              strokeWidth="0.5"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 0.6 }}
+              transition={{ delay: 3.3, duration: 0.8, ease: "easeOut" }}
+            />
           </svg>
 
           <motion.p
-            className="font-heading text-moss text-lg tracking-widest mt-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 5.0, duration: 1.0, ease: "easeOut" as const }}
+            className="font-script text-gold text-4xl md:text-5xl mt-2 tracking-wide"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 3.5, duration: 1.0, ease: "easeOut" }}
+          >
+            И &amp; Л
+          </motion.p>
+
+          <motion.p
+            className="font-heading text-gold-light text-lg md:text-xl tracking-widest mt-3"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 4.2, duration: 0.8, ease: "easeOut" }}
           >
             27 июня 2026
           </motion.p>

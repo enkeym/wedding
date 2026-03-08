@@ -4,18 +4,19 @@ import { motion, useScroll, useTransform } from "framer-motion";
 
 export default function FloatingBranches() {
   const { scrollYProgress } = useScroll();
-  const yLeft = useTransform(scrollYProgress, [0, 1], [0, -120]);
-  const yRight = useTransform(scrollYProgress, [0, 1], [0, -80]);
+  const yLeft = useTransform(scrollYProgress, [0, 1], [0, -200]);
+  const yRight = useTransform(scrollYProgress, [0, 1], [0, -140]);
+  const opacityLeft = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.15, 0.25, 0.15, 0.05]);
+  const opacityRight = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.15, 0.2, 0.1, 0.05]);
 
   return (
     <div className="hidden lg:block fixed inset-0 pointer-events-none z-10">
-      <motion.div className="absolute left-0 top-1/4" style={{ y: yLeft }}>
+      <motion.div className="absolute left-0 top-1/4" style={{ y: yLeft, opacity: opacityLeft }}>
         <svg
           width="100"
           height="400"
           viewBox="0 0 100 400"
           fill="none"
-          className="opacity-15"
         >
           <path
             d="M80 0 C80 50, 60 80, 50 120 C40 160, 30 180, 20 220 C10 260, 15 300, 20 400"
@@ -32,13 +33,12 @@ export default function FloatingBranches() {
           <ellipse cx="-5" cy="180" rx="7" ry="12" fill="#4A7A56" opacity="0.1" transform="rotate(-15 -5 180)" />
         </svg>
       </motion.div>
-      <motion.div className="absolute right-0 top-1/3" style={{ y: yRight }}>
+      <motion.div className="absolute right-0 top-1/3" style={{ y: yRight, opacity: opacityRight }}>
         <svg
           width="100"
           height="400"
           viewBox="0 0 100 400"
           fill="none"
-          className="opacity-15"
         >
           <path
             d="M20 0 C20 50, 40 80, 50 120 C60 160, 70 180, 80 220 C90 260, 85 300, 80 400"

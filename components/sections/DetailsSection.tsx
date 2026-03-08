@@ -52,7 +52,7 @@ export default function DetailsSection() {
     <section className="py-20 md:py-32 px-6">
       <div className="max-w-4xl mx-auto">
         <motion.h2
-          className="font-heading text-3xl md:text-5xl text-cream text-center mb-16"
+          className="font-heading text-4xl md:text-6xl text-cream text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -80,12 +80,12 @@ export default function DetailsSection() {
                 }}
               >
                 <div className="w-12 h-12 rounded-full border-2 border-sage/60 bg-sage/15 flex items-center justify-center mb-4">
-                  <Icon className="text-sage" size={22} />
+                  <Icon className="text-gold" size={22} />
                 </div>
-                <h3 className="font-heading text-xl md:text-2xl text-cream mb-2">
+                <h3 className="font-heading text-2xl md:text-3xl text-cream mb-2">
                   {item.title}
                 </h3>
-                <p className="text-sm md:text-base text-moss font-body leading-relaxed">
+                <p className="text-base md:text-lg text-gold-light font-body leading-relaxed">
                   {item.text}
                 </p>
                 {item.link && (
@@ -93,7 +93,7 @@ export default function DetailsSection() {
                     href={item.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block mt-4 px-5 py-2 bg-sage/15 text-sage border border-sage/30 rounded-full text-sm font-body hover:bg-sage/25 transition-colors duration-300"
+                    className="inline-block mt-4 px-5 py-2 bg-sage/15 text-gold border border-sage/30 rounded-full text-sm font-body hover:bg-sage/25 transition-colors duration-300"
                   >
                     {item.linkText}
                   </a>

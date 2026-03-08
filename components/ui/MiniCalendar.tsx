@@ -33,12 +33,12 @@ export default function MiniCalendar({ year, month, highlightDay }: MiniCalendar
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: 0.3 }}
     >
-      <p className="text-center font-heading text-lg md:text-xl text-cream capitalize mb-3">
+      <p className="text-center font-heading text-xl md:text-2xl text-cream capitalize mb-3">
         {monthName} {year}
       </p>
       <div className="grid grid-cols-7 gap-1 text-center">
         {DAYS_OF_WEEK.map((d) => (
-          <div key={d} className="text-xs text-moss font-body py-1">
+          <div key={d} className="text-sm text-gold-light font-body py-1">
             {d}
           </div>
         ))}
@@ -56,7 +56,7 @@ export default function MiniCalendar({ year, month, highlightDay }: MiniCalendar
                 <span
                   className={`relative z-10 text-sm font-body ${
                     day === highlightDay
-                      ? "text-sage font-semibold"
+                      ? "text-gold font-semibold"
                       : "text-cream"
                   }`}
                 >

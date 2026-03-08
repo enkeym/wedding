@@ -18,7 +18,7 @@ export default function TimelineSection() {
     <section className="py-20 md:py-32 px-6">
       <div className="max-w-4xl mx-auto">
         <motion.h2
-          className="font-heading text-3xl md:text-5xl text-cream text-center mb-16"
+          className="font-heading text-4xl md:text-6xl text-cream text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

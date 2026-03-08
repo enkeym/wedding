@@ -1,7 +1,8 @@
 "use client"
 
+import { useRef } from "react"
 import Image from "next/image"
-import { motion } from "framer-motion"
+import { motion, useScroll, useTransform } from "framer-motion"
 import { ChevronDown, Heart } from "lucide-react"
 import MonogramLogo from "@/components/ui/MonogramLogo"
 import GoldDivider from "@/components/ui/GoldDivider"
@@ -31,10 +32,21 @@ const TOTAL_END =
   getParagraphDelay(paragraphs.length - 1) + PARAGRAPH_DURATION + 0.3
 
 export default function HeroSection({ ready = false }: { ready?: boolean }) {
+  const sectionRef = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  })
+
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"])
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -60])
+  const overlayOpacity = useTransform(scrollYProgress, [0, 0.5], [0.75, 0.9])
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section ref={sectionRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <motion.div
         className="absolute inset-0"
+        style={{ y: bgY }}
         initial={{ scale: 1.05 }}
         animate={{ scale: 1 }}
         transition={{ duration: 10, ease: "easeOut" }}
@@ -49,9 +61,15 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
         />
       </motion.div>
 
-      <div className="absolute inset-0 bg-gradient-to-b from-forest/85 via-forest/65 to-forest/85" />
+      <motion.div
+        className="absolute inset-0 bg-gradient-to-b from-forest/85 via-forest/65 to-forest/85"
+        style={{ opacity: overlayOpacity }}
+      />
 
-      <div className="relative z-20 text-center px-6 py-20 max-w-2xl mx-auto">
+      <motion.div
+        className="relative z-20 text-center px-6 py-20 max-w-2xl mx-auto"
+        style={{ y: contentY }}
+      >
         <MonogramLogo className="mb-8 flex items-center justify-center" />
 
         <GoldDivider />
@@ -60,7 +78,7 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
           <HandwritingText
             text={greeting}
             duration={GREETING_DURATION}
-            className="text-xl md:text-2xl font-heading text-cream"
+            className="text-2xl md:text-3xl font-heading text-cream"
             delay={GREETING_DELAY}
             ready={ready}
           />
@@ -70,7 +88,7 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
               key={i}
               text={text}
               duration={PARAGRAPH_DURATION}
-              className="text-sm md:text-base text-moss"
+              className="text-base md:text-lg text-gold-light"
               delay={getParagraphDelay(i)}
               ready={ready}
             />
@@ -89,7 +107,7 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
           }}
         >
           <Heart
-            className="inline-block text-sage"
+            className="inline-block text-gold"
             size={28}
             fill="currentColor"
           />
@@ -98,7 +116,7 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
         <GoldDivider className="mt-4" />
 
         <motion.button
-          className="mt-8 text-sage"
+          className="mt-8 text-gold"
           onClick={() =>
             document
               .getElementById("countdown")
@@ -116,7 +134,7 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
         >
           <ChevronDown size={32} />
         </motion.button>
-      </div>
+      </motion.div>
     </section>
   )
 }

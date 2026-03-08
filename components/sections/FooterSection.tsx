@@ -9,7 +9,7 @@ export default function FooterSection() {
     <footer className="py-20 md:py-28 px-6 text-center">
       <div className="max-w-2xl mx-auto">
         <motion.p
-          className="font-body text-moss text-sm tracking-widest uppercase mb-4"
+          className="font-body text-gold-light text-base tracking-widest uppercase mb-4"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -19,7 +19,7 @@ export default function FooterSection() {
         </motion.p>
 
         <motion.h2
-          className="font-script text-5xl md:text-7xl text-sage mb-4"
+          className="font-script text-5xl md:text-7xl text-gold mb-4"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -33,11 +33,11 @@ export default function FooterSection() {
           animate={{ scale: [1, 1.15, 1] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         >
-          <Heart className="inline-block text-sage" size={24} fill="currentColor" />
+          <Heart className="inline-block text-gold" size={24} fill="currentColor" />
         </motion.div>
 
         <motion.p
-          className="font-heading text-xl text-cream mb-8"
+          className="font-heading text-2xl md:text-3xl text-cream mb-8"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -47,7 +47,7 @@ export default function FooterSection() {
         </motion.p>
 
         <motion.blockquote
-          className="font-heading text-moss text-base md:text-lg leading-relaxed mb-10 max-w-md mx-auto"
+          className="font-heading text-gold-light text-lg md:text-xl leading-relaxed mb-10 max-w-md mx-auto"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -61,7 +61,7 @@ export default function FooterSection() {
           href={TELEGRAM_CHAT_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-sage/15 text-sage border border-sage/30 rounded-full font-body text-sm hover:bg-sage/25 transition-colors duration-300"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-sage/15 text-gold border border-sage/30 rounded-full font-body text-sm hover:bg-sage/25 transition-colors duration-300"
           whileHover={{ scale: 1.04, transition: { duration: 0.3 } }}
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -73,7 +73,7 @@ export default function FooterSection() {
         </motion.a>
 
         <motion.p
-          className="mt-16 text-xs text-leaf font-body"
+          className="mt-16 text-sm text-gold-light font-body"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
