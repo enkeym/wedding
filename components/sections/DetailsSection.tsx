@@ -1,51 +1,57 @@
-"use client";
+"use client"
 
-import { motion } from "framer-motion";
-import { Palette, Flower2, MessageCircle, Gift, type LucideIcon } from "lucide-react";
-import { TELEGRAM_CHAT_URL } from "@/lib/constants";
-import GoldDivider from "@/components/ui/GoldDivider";
+import { motion } from "framer-motion"
+import {
+  Palette,
+  Flower2,
+  MessageCircle,
+  Gift,
+  type LucideIcon
+} from "lucide-react"
+import { TELEGRAM_CHAT_URL } from "@/lib/constants"
+import GoldDivider from "@/components/ui/GoldDivider"
 
 interface DetailItem {
-  icon: LucideIcon;
-  title: string;
-  text: string;
-  link?: string;
-  linkText?: string;
+  icon: LucideIcon
+  title: string
+  text: string
+  link?: string
+  linkText?: string
 }
 
 const details: DetailItem[] = [
   {
     icon: Palette,
     title: "Дресс-код",
-    text: "Мы будем рады, если Вы поддержите цветовую палитру нашего торжества: нежные пастельные тона.",
+    text: "Дресс-код — на ваше усмотрение. Главное, чтобы вам было комфортно и радостно в этот день."
   },
   {
     icon: Flower2,
     title: "Цветы",
-    text: "Пожалуйста, без цветов — мы уже позаботились о декоре. Лучший подарок — Ваше присутствие и тёплые слова.",
+    text: "Пожалуйста, не дарите нам цветы, прекрасной альтернативой станет бутылка хорошего рома или вашего любимого вина."
   },
   {
     icon: MessageCircle,
     title: "Наш общий чат",
-    text: "Присоединяйтесь к чату, чтобы делиться моментами торжества.",
+    text: "Присоединяйтесь к чату, чтобы делиться фотографиями и видео с торжества. ",
     link: TELEGRAM_CHAT_URL,
-    linkText: "Присоединиться к чату",
+    linkText: "Присоединиться к чату"
   },
   {
     icon: Gift,
     title: "Подарки",
-    text: "Если Вы хотите сделать нам подарок — мы будем благодарны за вклад в наше свадебное путешествие.",
-  },
-];
+    text: "Если хотите сделать нам ценный и нужный подарок, мы будем признательны за вклад в бюджет нашей молодой семьи"
+  }
+]
 
 const cardVariants = {
   hidden: { opacity: 0, y: 40 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.9, delay: i * 0.2, ease: "easeOut" as const },
-  }),
-};
+    transition: { duration: 0.9, delay: i * 0.2, ease: "easeOut" as const }
+  })
+}
 
 export default function DetailsSection() {
   return (
@@ -63,7 +69,7 @@ export default function DetailsSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {details.map((item, i) => {
-            const Icon = item.icon;
+            const Icon = item.icon
             return (
               <motion.div
                 key={i}
@@ -76,7 +82,7 @@ export default function DetailsSection() {
                 whileHover={{
                   scale: 1.02,
                   boxShadow: "0 8px 30px rgba(74,122,86,0.2)",
-                  transition: { duration: 0.4, ease: "easeOut" },
+                  transition: { duration: 0.4, ease: "easeOut" }
                 }}
               >
                 <div className="w-12 h-12 rounded-full border-2 border-sage/60 bg-sage/15 flex items-center justify-center mb-4">
@@ -99,12 +105,12 @@ export default function DetailsSection() {
                   </a>
                 )}
               </motion.div>
-            );
+            )
           })}
         </div>
 
         <GoldDivider className="mt-16" />
       </div>
     </section>
-  );
+  )
 }

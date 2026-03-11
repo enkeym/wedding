@@ -1,22 +1,17 @@
-"use client";
+"use client"
 
-import { motion } from "framer-motion";
-import { MapPin, ExternalLink } from "lucide-react";
-import { CEREMONY, BANQUET } from "@/lib/constants";
-import GoldDivider from "@/components/ui/GoldDivider";
+import { motion } from "framer-motion"
+import { MapPin, ExternalLink } from "lucide-react"
+import { CEREMONY } from "@/lib/constants"
+import GoldDivider from "@/components/ui/GoldDivider"
 
 const locations = [
   {
     label: "Церемония",
     ...CEREMONY,
-    embedUrl: `https://yandex.ru/map-widget/v1/?pt=${CEREMONY.coords.lng},${CEREMONY.coords.lat}&z=16&l=map`,
-  },
-  {
-    label: "Банкет",
-    ...BANQUET,
-    embedUrl: `https://yandex.ru/map-widget/v1/?pt=${BANQUET.coords.lng},${BANQUET.coords.lat}&z=16&l=map`,
-  },
-];
+    embedUrl: `https://yandex.ru/map-widget/v1/?pt=${CEREMONY.coords.lng},${CEREMONY.coords.lat}&z=16&l=map`
+  }
+]
 
 export default function MapSection() {
   return (
@@ -32,7 +27,7 @@ export default function MapSection() {
           Как нас найти
         </motion.h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="flex justify-center gap-8">
           {locations.map((loc, i) => (
             <motion.div
               key={i}
@@ -43,7 +38,7 @@ export default function MapSection() {
               transition={{ duration: 0.9, delay: i * 0.2, ease: "easeOut" }}
             >
               <motion.div
-                className="relative w-full h-48 bg-leaf/30"
+                className="relative w-xl h-70 bg-leaf/30"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
@@ -63,10 +58,16 @@ export default function MapSection() {
               <div className="p-5 md:p-6">
                 <div className="flex items-center gap-2 mb-2">
                   <MapPin className="text-gold" size={18} />
-                  <span className="font-heading text-lg text-gold">{loc.label}</span>
+                  <span className="font-heading text-lg text-gold">
+                    {loc.label}
+                  </span>
                 </div>
-                <h3 className="font-heading text-xl text-cream mb-1">{loc.name}</h3>
-                <p className="text-base text-gold-light font-body mb-1">{loc.address}</p>
+                <h3 className="font-heading text-xl text-cream mb-1">
+                  {loc.name}
+                </h3>
+                <p className="text-base text-gold-light font-body mb-1">
+                  {loc.address}
+                </p>
                 <p className="text-base text-gold-light font-body mb-4">
                   Начало в {loc.time}
                 </p>
@@ -88,5 +89,5 @@ export default function MapSection() {
         <GoldDivider className="mt-16" />
       </div>
     </section>
-  );
+  )
 }

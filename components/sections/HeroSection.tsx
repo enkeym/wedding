@@ -92,7 +92,7 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
           <HandwritingText
             text={greeting}
             duration={GREETING_DURATION}
-            className="text-2xl md:text-3xl font-heading text-cream"
+            className="text-5xl md:text-6xl font-heading text-cream"
             delay={GREETING_DELAY}
             ready={ready}
           />
@@ -102,7 +102,7 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
               key={i}
               text={text}
               duration={PARAGRAPH_DURATION}
-              className="text-base md:text-lg text-gold-light"
+              className="text-2xl md:text-3xl text-gold-light"
               delay={getParagraphDelay(i)}
               ready={ready}
             />
