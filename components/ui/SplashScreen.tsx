@@ -4,8 +4,8 @@ import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { COUPLE } from "@/lib/constants"
 
-const GOLD = "#D4AF37"
-const GOLD_LIGHT = "#E8D5A3"
+const GOLD = "#D4A04A"
+const GOLD_LIGHT = "#F2D49B"
 const RING_RADIUS = 44
 const CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS
 

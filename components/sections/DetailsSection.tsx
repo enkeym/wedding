@@ -10,6 +10,7 @@ import {
 } from "lucide-react"
 import { TELEGRAM_CHAT_URL } from "@/lib/constants"
 import GoldDivider from "@/components/ui/GoldDivider"
+import SectionDecorations from "@/components/ui/SectionDecorations"
 
 interface DetailItem {
   icon: LucideIcon
@@ -55,8 +56,9 @@ const cardVariants = {
 
 export default function DetailsSection() {
   return (
-    <section className="py-20 md:py-32 px-6">
-      <div className="max-w-4xl mx-auto">
+    <section className="py-20 md:py-32 px-6 relative overflow-hidden">
+      <SectionDecorations variant="b" />
+      <div className="max-w-4xl mx-auto relative z-1">
         <motion.h2
           className="font-heading text-4xl md:text-6xl text-cream text-center mb-16"
           initial={{ opacity: 0, y: 30 }}

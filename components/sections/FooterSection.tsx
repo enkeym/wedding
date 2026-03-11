@@ -1,13 +1,15 @@
-"use client";
+"use client"
 
-import { motion } from "framer-motion";
-import { Send, Heart } from "lucide-react";
-import { COUPLE, TELEGRAM_CHAT_URL } from "@/lib/constants";
+import { motion } from "framer-motion"
+import { Send, Heart } from "lucide-react"
+import { COUPLE, TELEGRAM_CHAT_URL } from "@/lib/constants"
+import SectionDecorations from "@/components/ui/SectionDecorations"
 
 export default function FooterSection() {
   return (
-    <footer className="py-20 md:py-28 px-6 text-center">
-      <div className="max-w-2xl mx-auto">
+    <footer className="py-20 md:py-28 px-6 text-center relative overflow-hidden">
+      <SectionDecorations variant="b" showCorners={false} />
+      <div className="max-w-2xl mx-auto relative z-1">
         <motion.p
           className="font-body text-gold-light text-base tracking-widest uppercase mb-4"
           initial={{ opacity: 0 }}
@@ -33,7 +35,11 @@ export default function FooterSection() {
           animate={{ scale: [1, 1.15, 1] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         >
-          <Heart className="inline-block text-gold" size={24} fill="currentColor" />
+          <Heart
+            className="inline-block text-gold"
+            size={24}
+            fill="currentColor"
+          />
         </motion.div>
 
         <motion.p
@@ -53,8 +59,8 @@ export default function FooterSection() {
           viewport={{ once: true }}
           transition={{ delay: 0.6, duration: 1.0 }}
         >
-          &laquo;Не в том счастье, что нашли друг друга,
-          а в том, что нашли — и не отпустили.&raquo;
+          &laquo;Не в том счастье, что нашли друг друга, а в том, что нашли — и
+          не отпустили.&raquo;
         </motion.blockquote>
 
         <motion.a
@@ -83,5 +89,5 @@ export default function FooterSection() {
         </motion.p>
       </div>
     </footer>
-  );
+  )
 }

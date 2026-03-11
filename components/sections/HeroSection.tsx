@@ -1,7 +1,7 @@
 "use client"
 
-import { useRef } from "react"
-import { motion, useScroll, useTransform } from "framer-motion"
+import Image from "next/image"
+import { motion } from "framer-motion"
 import { ChevronDown, Heart } from "lucide-react"
 import MonogramLogo from "@/components/ui/MonogramLogo"
 import GoldDivider from "@/components/ui/GoldDivider"
@@ -36,54 +36,21 @@ const TOTAL_END =
   getParagraphDelay(paragraphs.length - 1) + PARAGRAPH_DURATION + 0.5
 
 export default function HeroSection({ ready = false }: { ready?: boolean }) {
-  const sectionRef = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"]
-  })
-
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"])
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, -60])
-  const overlayOpacity = useTransform(scrollYProgress, [0, 0.5], [0.7, 0.85])
-
   return (
-    <section
-      ref={sectionRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      <motion.div
-        className="absolute inset-0"
-        style={{ y: bgY }}
-        initial={{ scale: 1.05 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 10, ease: "easeOut" }}
-      >
-        {ready && (
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="none"
-            onCanPlay={(e) => {
-              e.currentTarget.style.opacity = "1"
-            }}
-            className="absolute inset-0 w-full h-full object-cover object-[center_25%] opacity-0 transition-opacity duration-1000"
-          >
-            <source src="/videos/hero-bg.webm" type="video/webm" />
-          </video>
-        )}
-      </motion.div>
-
-      <motion.div
-        className="absolute inset-0 bg-gradient-to-b from-forest/70 via-forest/50 to-forest/75"
-        style={{ opacity: overlayOpacity }}
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <Image
+        src="/images/bacground.jpg"
+        alt=""
+        fill
+        priority
+        quality={85}
+        sizes="100vw"
+        className="object-cover object-[center_25%]"
       />
 
-      <motion.div
-        className="relative z-20 text-center px-6 py-20 max-w-2xl mx-auto"
-        style={{ y: contentY }}
-      >
+      <div className="absolute inset-0 bg-gradient-to-b from-forest/70 via-forest/50 to-forest/75" />
+
+      <div className="relative z-20 text-center px-6 py-20 max-w-2xl mx-auto">
         <MonogramLogo className="mb-8 flex items-center justify-center" />
 
         <GoldDivider />
@@ -102,7 +69,7 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
               key={i}
               text={text}
               duration={PARAGRAPH_DURATION}
-              className="text-2xl md:text-3xl text-gold-light"
+              className="text-3xl md:text-4xl text-gold-light"
               delay={getParagraphDelay(i)}
               ready={ready}
             />
@@ -148,7 +115,7 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
         >
           <ChevronDown size={32} />
         </motion.button>
-      </motion.div>
+      </div>
     </section>
   )
 }

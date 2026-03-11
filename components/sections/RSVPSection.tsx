@@ -1,78 +1,80 @@
-"use client";
+"use client"
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { motion, AnimatePresence } from "framer-motion";
-import { PartyPopper, HeartCrack, Heart } from "lucide-react";
-import { rsvpSchema, type RSVPFormData } from "@/lib/schema";
-import { formatPhoneMask } from "@/lib/utils";
-import { DIETARY_OPTIONS } from "@/lib/constants";
-import ConfettiEffect from "@/components/ui/ConfettiEffect";
-import GoldDivider from "@/components/ui/GoldDivider";
+import { useState } from "react"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { motion, AnimatePresence } from "framer-motion"
+import { PartyPopper, HeartCrack, Heart } from "lucide-react"
+import { rsvpSchema, type RSVPFormData } from "@/lib/schema"
+import { formatPhoneMask } from "@/lib/utils"
+import { DIETARY_OPTIONS } from "@/lib/constants"
+import ConfettiEffect from "@/components/ui/ConfettiEffect"
+import GoldDivider from "@/components/ui/GoldDivider"
+import SectionDecorations from "@/components/ui/SectionDecorations"
 
-type SubmitStatus = "idle" | "loading" | "success-yes" | "success-no" | "error";
+type SubmitStatus = "idle" | "loading" | "success-yes" | "success-no" | "error"
 
 export default function RSVPSection() {
-  const [status, setStatus] = useState<SubmitStatus>("idle");
-  const [showConfetti, setShowConfetti] = useState(false);
+  const [status, setStatus] = useState<SubmitStatus>("idle")
+  const [showConfetti, setShowConfetti] = useState(false)
 
   const {
     register,
     handleSubmit,
     watch,
     setValue,
-    formState: { errors },
+    formState: { errors }
   } = useForm<RSVPFormData>({
     resolver: zodResolver(rsvpSchema),
     defaultValues: {
       dietary: [],
-      guestCount: 1,
-    },
-  });
+      guestCount: 1
+    }
+  })
 
-  const attending = watch("attending");
-  const hasChildren = watch("hasChildren");
+  const attending = watch("attending")
+  const hasChildren = watch("hasChildren")
 
   const onSubmit = async (data: RSVPFormData) => {
-    setStatus("loading");
+    setStatus("loading")
     try {
       const res = await fetch("/api/rsvp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error("Failed");
+        body: JSON.stringify(data)
+      })
+      if (!res.ok) throw new Error("Failed")
       if (data.attending === "yes") {
-        setShowConfetti(true);
-        setStatus("success-yes");
+        setShowConfetti(true)
+        setStatus("success-yes")
       } else {
-        setStatus("success-no");
+        setStatus("success-no")
       }
     } catch {
-      setStatus("error");
+      setStatus("error")
     }
-  };
+  }
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const masked = formatPhoneMask(e.target.value);
-    setValue("phone", masked, { shouldValidate: true });
-  };
+    const masked = formatPhoneMask(e.target.value)
+    setValue("phone", masked, { shouldValidate: true })
+  }
 
   const inputClasses =
-    "w-full px-4 py-3 bg-leaf/30 border border-sage/30 rounded-lg font-body text-cream placeholder:text-gold-light/50 focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-colors";
-  const labelClasses = "block text-base font-body text-gold-light mb-1.5";
-  const errorClasses = "text-rose text-xs mt-1 font-body";
+    "w-full px-4 py-3 bg-leaf/30 border border-sage/30 rounded-lg font-body text-cream placeholder:text-gold-light/50 focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-colors"
+  const labelClasses = "block text-base font-body text-gold-light mb-1.5"
+  const errorClasses = "text-rose text-xs mt-1 font-body"
 
   const conditionalFieldVariants = {
     hidden: { height: 0, opacity: 0, marginTop: 0 },
-    visible: { height: "auto", opacity: 1, marginTop: 16 },
-  };
+    visible: { height: "auto", opacity: 1, marginTop: 16 }
+  }
 
   if (status === "success-yes" || status === "success-no") {
     return (
-      <section className="py-20 md:py-32 px-6">
-        <div className="max-w-xl mx-auto text-center">
+      <section className="py-20 md:py-32 px-6 relative overflow-hidden">
+        <SectionDecorations variant="c" />
+        <div className="max-w-xl mx-auto text-center relative z-1">
           <ConfettiEffect active={showConfetti} />
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -108,12 +110,13 @@ export default function RSVPSection() {
           <GoldDivider className="mt-12" />
         </div>
       </section>
-    );
+    )
   }
 
   return (
-    <section className="py-20 md:py-32 px-6">
-      <div className="max-w-xl mx-auto">
+    <section className="py-20 md:py-32 px-6 relative overflow-hidden">
+      <SectionDecorations variant="c" />
+      <div className="max-w-xl mx-auto relative z-1">
         <motion.h2
           className="font-heading text-4xl md:text-6xl text-cream text-center mb-4"
           initial={{ opacity: 0, y: 30 }}
@@ -131,10 +134,8 @@ export default function RSVPSection() {
           viewport={{ once: true }}
           transition={{ delay: 0.3, duration: 0.8 }}
         >
-          Пожалуйста, подтвердите своё присутствие,
-          заполнив форму ниже. Это поможет нам
-          подготовить всё наилучшим образом
-          для каждого гостя.
+          Пожалуйста, подтвердите своё присутствие, заполнив форму ниже. Это
+          поможет нам подготовить всё наилучшим образом для каждого гостя.
         </motion.p>
 
         <motion.form
@@ -153,8 +154,14 @@ export default function RSVPSection() {
               transition={{ delay: 0.4 }}
             >
               <label className={labelClasses}>Ваше имя *</label>
-              <input {...register("firstName")} className={inputClasses} placeholder="Имя" />
-              {errors.firstName && <p className={errorClasses}>{errors.firstName.message}</p>}
+              <input
+                {...register("firstName")}
+                className={inputClasses}
+                placeholder="Имя"
+              />
+              {errors.firstName && (
+                <p className={errorClasses}>{errors.firstName.message}</p>
+              )}
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -163,8 +170,14 @@ export default function RSVPSection() {
               transition={{ delay: 0.5 }}
             >
               <label className={labelClasses}>Ваша фамилия *</label>
-              <input {...register("lastName")} className={inputClasses} placeholder="Фамилия" />
-              {errors.lastName && <p className={errorClasses}>{errors.lastName.message}</p>}
+              <input
+                {...register("lastName")}
+                className={inputClasses}
+                placeholder="Фамилия"
+              />
+              {errors.lastName && (
+                <p className={errorClasses}>{errors.lastName.message}</p>
+              )}
             </motion.div>
           </div>
 
@@ -182,7 +195,9 @@ export default function RSVPSection() {
               placeholder="+7 (___) ___-__-__"
               type="tel"
             />
-            {errors.phone && <p className={errorClasses}>{errors.phone.message}</p>}
+            {errors.phone && (
+              <p className={errorClasses}>{errors.phone.message}</p>
+            )}
           </motion.div>
 
           <motion.div
@@ -206,7 +221,9 @@ export default function RSVPSection() {
                   {...register("attending")}
                   className="accent-sage"
                 />
-                <span className="font-body text-sm text-cream">Да, с радостью буду!</span>
+                <span className="font-body text-sm text-cream">
+                  Да, с радостью буду!
+                </span>
               </label>
               <label
                 className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
@@ -221,10 +238,14 @@ export default function RSVPSection() {
                   {...register("attending")}
                   className="accent-rose"
                 />
-                <span className="font-body text-sm text-cream">К сожалению, не смогу</span>
+                <span className="font-body text-sm text-cream">
+                  К сожалению, не смогу
+                </span>
               </label>
             </div>
-            {errors.attending && <p className={errorClasses}>{errors.attending.message}</p>}
+            {errors.attending && (
+              <p className={errorClasses}>{errors.attending.message}</p>
+            )}
           </motion.div>
 
           <AnimatePresence>
@@ -238,7 +259,9 @@ export default function RSVPSection() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
               >
                 <div>
-                  <label className={labelClasses}>Сколько Вас будет? (включая Вас)</label>
+                  <label className={labelClasses}>
+                    Сколько Вас будет? (включая Вас)
+                  </label>
                   <input
                     type="number"
                     min={1}
@@ -246,7 +269,9 @@ export default function RSVPSection() {
                     {...register("guestCount", { valueAsNumber: true })}
                     className={`${inputClasses} max-w-32`}
                   />
-                  {errors.guestCount && <p className={errorClasses}>{errors.guestCount.message}</p>}
+                  {errors.guestCount && (
+                    <p className={errorClasses}>{errors.guestCount.message}</p>
+                  )}
                 </div>
 
                 <div>
@@ -263,7 +288,9 @@ export default function RSVPSection() {
                           {...register("dietary")}
                           className="accent-sage"
                         />
-                        <span className="text-xs font-body text-cream">{option}</span>
+                        <span className="text-xs font-body text-cream">
+                          {option}
+                        </span>
                       </label>
                     ))}
                   </div>
@@ -273,11 +300,21 @@ export default function RSVPSection() {
                   <label className={labelClasses}>Будете ли Вы с детьми?</label>
                   <div className="flex gap-3">
                     <label className="flex items-center gap-2 p-2 px-4 rounded-lg border border-sage/20 bg-leaf/20 hover:border-sage/40 cursor-pointer transition-colors">
-                      <input type="radio" value="yes" {...register("hasChildren")} className="accent-sage" />
+                      <input
+                        type="radio"
+                        value="yes"
+                        {...register("hasChildren")}
+                        className="accent-sage"
+                      />
                       <span className="text-sm font-body text-cream">Да</span>
                     </label>
                     <label className="flex items-center gap-2 p-2 px-4 rounded-lg border border-sage/20 bg-leaf/20 hover:border-sage/40 cursor-pointer transition-colors">
-                      <input type="radio" value="no" {...register("hasChildren")} className="accent-sage" />
+                      <input
+                        type="radio"
+                        value="no"
+                        {...register("hasChildren")}
+                        className="accent-sage"
+                      />
                       <span className="text-sm font-body text-cream">Нет</span>
                     </label>
                   </div>
@@ -308,18 +345,34 @@ export default function RSVPSection() {
                   <label className={labelClasses}>Нужен ли Вам трансфер?</label>
                   <div className="flex flex-col sm:flex-row gap-3">
                     <label className="flex items-center gap-2 p-2 px-4 rounded-lg border border-sage/20 bg-leaf/20 hover:border-sage/40 cursor-pointer transition-colors">
-                      <input type="radio" value="yes" {...register("needsTransfer")} className="accent-sage" />
-                      <span className="text-sm font-body text-cream">Да, от метро</span>
+                      <input
+                        type="radio"
+                        value="yes"
+                        {...register("needsTransfer")}
+                        className="accent-sage"
+                      />
+                      <span className="text-sm font-body text-cream">
+                        Да, от метро
+                      </span>
                     </label>
                     <label className="flex items-center gap-2 p-2 px-4 rounded-lg border border-sage/20 bg-leaf/20 hover:border-sage/40 cursor-pointer transition-colors">
-                      <input type="radio" value="no" {...register("needsTransfer")} className="accent-sage" />
-                      <span className="text-sm font-body text-cream">Нет, приеду сам(а)</span>
+                      <input
+                        type="radio"
+                        value="no"
+                        {...register("needsTransfer")}
+                        className="accent-sage"
+                      />
+                      <span className="text-sm font-body text-cream">
+                        Нет, приеду сам(а)
+                      </span>
                     </label>
                   </div>
                 </div>
 
                 <div>
-                  <label className={labelClasses}>Ваши пожелания или вопросы</label>
+                  <label className={labelClasses}>
+                    Ваши пожелания или вопросы
+                  </label>
                   <textarea
                     {...register("wishes")}
                     className={`${inputClasses} min-h-24 resize-none`}
@@ -365,5 +418,5 @@ export default function RSVPSection() {
         <GoldDivider className="mt-16" />
       </div>
     </section>
-  );
+  )
 }

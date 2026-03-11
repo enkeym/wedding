@@ -7,6 +7,7 @@ import { getTimeRemaining, pluralize } from "@/lib/utils"
 import AnimatedCounter from "@/components/ui/AnimatedCounter"
 import MiniCalendar from "@/components/ui/MiniCalendar"
 import GoldDivider from "@/components/ui/GoldDivider"
+import SectionDecorations from "@/components/ui/SectionDecorations"
 
 const INITIAL_TIME = { days: 0, hours: 0, minutes: 0, seconds: 0 }
 
@@ -38,8 +39,9 @@ export default function CountdownSection() {
   ]
 
   return (
-    <section id="countdown" className="py-20 md:py-32 px-6">
-      <div className="max-w-4xl mx-auto text-center">
+    <section id="countdown" className="section-wedding py-20 md:py-32 px-6 relative overflow-hidden">
+      <SectionDecorations variant="a" />
+      <div className="max-w-4xl mx-auto text-center relative z-1">
         <motion.h2
           className="font-heading text-4xl md:text-6xl text-cream mb-12"
           initial={{ opacity: 0, y: 30 }}
