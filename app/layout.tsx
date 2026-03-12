@@ -37,14 +37,6 @@ export const metadata: Metadata = {
         height: 854,
         alt: "Свадьба Игоря и Любови"
       }
-    ],
-    videos: [
-      {
-        url: `${BASE_URL}/videos/og-preview-telegram.mp4`,
-        width: 320,
-        height: 570,
-        type: "video/mp4"
-      }
     ]
   },
   twitter: {

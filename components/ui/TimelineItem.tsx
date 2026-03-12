@@ -44,7 +44,7 @@ export default function TimelineItem({
         <div className={`bg-leaf/40 backdrop-blur-sm border border-sage/20 rounded-xl p-4 max-w-xs ${isEven ? "text-right" : "text-left"}`}>
           <p className="font-heading text-3xl text-gold mb-1">{time}</p>
           <h3 className="font-heading text-xl text-cream mb-1">{title}</h3>
-          <p className="text-base text-gold-light font-body">{description}</p>
+          <p className="text-base text-cream/80 font-body">{description}</p>
         </div>
       </motion.div>
 
@@ -81,7 +81,7 @@ export default function TimelineItem({
         <div className="bg-leaf/40 backdrop-blur-sm border border-sage/20 rounded-xl p-4 flex-1">
           <p className="font-heading text-2xl text-gold mb-1">{time}</p>
           <h3 className="font-heading text-lg text-cream mb-1">{title}</h3>
-          <p className="text-base text-gold-light font-body">{description}</p>
+          <p className="text-base text-cream/80 font-body">{description}</p>
         </div>
       </motion.div>
     </div>

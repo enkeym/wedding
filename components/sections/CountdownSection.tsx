@@ -15,10 +15,9 @@ export default function CountdownSection() {
   const [time, setTime] = useState(INITIAL_TIME)
 
   useEffect(() => {
-    setTime(getTimeRemaining(WEDDING_DATE))
-    const interval = setInterval(() => {
-      setTime(getTimeRemaining(WEDDING_DATE))
-    }, 1000)
+    const updateTime = () => setTime(getTimeRemaining(WEDDING_DATE));
+    updateTime();
+    const interval = setInterval(updateTime, 1000)
     return () => clearInterval(interval)
   }, [])
 
@@ -39,7 +38,10 @@ export default function CountdownSection() {
   ]
 
   return (
-    <section id="countdown" className="section-wedding py-20 md:py-32 px-6 relative overflow-hidden">
+    <section
+      id="countdown"
+      className="section-wedding section-countdown py-20 md:py-32 px-6 relative overflow-hidden"
+    >
       <SectionDecorations variant="a" />
       <div className="max-w-4xl mx-auto text-center relative z-1">
         <motion.h2
@@ -81,7 +83,7 @@ export default function CountdownSection() {
         </div>
 
         <motion.p
-          className="font-heading text-3xl md:text-4xl text-cream"
+          className="font-heading text-3xl md:text-3xl text-cream/90"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}

@@ -67,10 +67,10 @@ export default function MapSection() {
                 <h3 className="font-heading text-xl text-cream mb-1">
                   {loc.name}
                 </h3>
-                <p className="text-base text-gold-light font-body mb-1">
+                <p className="text-base text-cream/80 font-body mb-1">
                   {loc.address}
                 </p>
-                <p className="text-base text-gold-light font-body mb-4">
+                <p className="text-base text-cream/70 font-body mb-4">
                   Начало в {loc.time}
                 </p>
                 <motion.a

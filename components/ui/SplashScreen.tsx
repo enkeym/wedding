@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { COUPLE } from "@/lib/constants"
 
 const GOLD = "#D4A04A"
-const GOLD_LIGHT = "#F2D49B"
+const GOLD_LIGHT = "#e8d4b0"
 const RING_RADIUS = 44
 const CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS
 
@@ -99,7 +99,7 @@ export default function SplashScreen({
               <Ring cx={150} cy={65} delay={0.8} drawDuration={1.5} />
             </motion.g>
 
-            <motion.line
+            {/* <motion.line
               x1="95"
               y1="115"
               x2="145"
@@ -109,7 +109,7 @@ export default function SplashScreen({
               initial={{ pathLength: 0, opacity: 0 }}
               animate={{ pathLength: 1, opacity: 0.6 }}
               transition={{ delay: 3.3, duration: 0.8, ease: "easeOut" }}
-            />
+            /> */}
           </svg>
 
           <p
@@ -124,7 +124,7 @@ export default function SplashScreen({
           </p>
 
           <p
-            className="font-heading text-gold-light text-lg md:text-xl tracking-widest mt-3"
+            className="font-heading text-cream/90 text-lg md:text-xl tracking-widest mt-3"
             style={{
               opacity: 0,
               willChange: "transform, opacity",

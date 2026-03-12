@@ -38,7 +38,7 @@ export default function MiniCalendar({ year, month, highlightDay }: MiniCalendar
       </p>
       <div className="grid grid-cols-7 gap-1 text-center">
         {DAYS_OF_WEEK.map((d) => (
-          <div key={d} className="text-sm text-gold-light font-body py-1">
+          <div key={d} className="text-sm text-cream/60 font-body py-1">
             {d}
           </div>
         ))}

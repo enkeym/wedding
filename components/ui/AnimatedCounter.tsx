@@ -26,7 +26,7 @@ export default function AnimatedCounter({ value, label }: AnimatedCounterProps) 
           </motion.span>
         </AnimatePresence>
       </div>
-      <span className="mt-2 text-sm md:text-base text-gold-light font-body tracking-wider uppercase">
+      <span className="mt-2 text-sm md:text-base text-cream/70 font-body tracking-wider uppercase">
         {label}
       </span>
     </div>

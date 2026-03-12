@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #fff8ee;
-  --color-sage: #5dae78;
-  --color-forest: #1a4d35;
-  --color-moss: #8fd4a4;
-  --color-petal: #ffe8d0;
-  --color-rose: #d4897a;
-  --color-leaf: #2e7d50;
-  --color-gold: #d4a04a;
-  --color-gold-light: #f2d49b;
+  --color-cream: #fffaf0;
+  --color-sage: #7da67d;
+  --color-forest: #0b2418;
+  --color-moss: #8ab38a;
+  --color-petal: #f8ede3;
+  --color-rose: #c2847a;
+  --color-leaf: #245c3a;
+  --color-gold: #c5a059;
+  --color-gold-light: #f3e5d8;
 
   --font-heading: var(--font-playfair);
   --font-body: var(--font-playfair);
@@ -34,21 +34,21 @@ body {
   background:
     radial-gradient(
       circle at 20% 0%,
-      rgba(93, 174, 120, 0.18) 0%,
-      transparent 42%
+      rgba(125, 166, 125, 0.15) 0%,
+      transparent 45%
     ),
     radial-gradient(
-      circle at 88% 14%,
-      rgba(212, 160, 74, 0.12) 0%,
+      circle at 85% 15%,
+      rgba(197, 160, 89, 0.1) 0%,
       transparent 40%
     ),
-    linear-gradient(180deg, #143d2b 0%, #1a4d35 45%, #15402e 100%);
+    linear-gradient(180deg, #0b2418 0%, #0f2c1d 45%, #0b2418 100%);
   color: var(--color-cream);
   font-family: var(--font-body), serif;
   font-style: italic;
   -ms-overflow-style: none;
   scrollbar-width: none;
-  overflow: none;
+  overflow-x: hidden;
 }
 
 ::selection {
@@ -59,21 +59,33 @@ body {
 .section-wedding {
   position: relative;
   overflow: hidden;
+}
+
+.section-countdown {
   background:
     linear-gradient(
       180deg,
-      rgba(26, 77, 53, 0.78) 0%,
-      rgba(21, 64, 46, 0.9) 100%
+      rgba(11, 36, 24, 0.9) 0%,
+      rgba(15, 44, 29, 0.98) 100%
     ),
     radial-gradient(
-      circle at 18% 12%,
-      rgba(255, 248, 238, 0.08) 0%,
-      transparent 42%
+      circle at 80% 20%,
+      rgba(197, 160, 89, 0.15) 0%,
+      transparent 50%
+    );
+}
+
+.section-details {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(36, 92, 58, 0.85) 0%,
+      rgba(15, 44, 29, 0.95) 100%
     ),
     radial-gradient(
-      circle at 86% 86%,
-      rgba(212, 160, 74, 0.09) 0%,
-      transparent 38%
+      circle at 20% 80%,
+      rgba(243, 229, 216, 0.1) 0%,
+      transparent 50%
     );
 }
 
@@ -89,42 +101,42 @@ body {
   background:
     radial-gradient(
       circle at 10% 22%,
-      rgba(255, 232, 208, 0.12) 0 3px,
+      rgba(248, 237, 227, 0.1) 0 3px,
       transparent 3.5px
     ),
     radial-gradient(
       circle at 25% 70%,
-      rgba(143, 212, 164, 0.11) 0 2.5px,
+      rgba(138, 179, 138, 0.08) 0 2.5px,
       transparent 3px
     ),
     radial-gradient(
       circle at 82% 18%,
-      rgba(242, 212, 155, 0.1) 0 3px,
+      rgba(243, 229, 216, 0.08) 0 3px,
       transparent 3.5px
     ),
     radial-gradient(
       circle at 90% 76%,
-      rgba(212, 137, 122, 0.08) 0 2.5px,
+      rgba(194, 132, 122, 0.06) 0 2.5px,
       transparent 3px
     );
-  opacity: 0.55;
+  opacity: 0.4;
 }
 
 .section-wedding::after {
   background:
     radial-gradient(
       ellipse 60% 30% at 15% 20%,
-      rgba(93, 174, 120, 0.06) 0%,
+      rgba(125, 166, 125, 0.05) 0%,
       transparent 70%
     ),
     radial-gradient(
       ellipse 50% 40% at 85% 75%,
-      rgba(212, 160, 74, 0.05) 0%,
+      rgba(197, 160, 89, 0.04) 0%,
       transparent 70%
     ),
     radial-gradient(
       ellipse 40% 25% at 50% 50%,
-      rgba(255, 248, 238, 0.03) 0%,
+      rgba(255, 250, 240, 0.02) 0%,
       transparent 60%
     );
   mix-blend-mode: soft-light;

@@ -18,15 +18,18 @@ export default function ConfettiEffect({ active }: { active: boolean }) {
   useEffect(() => {
     if (!active) return;
     const colors = ["#5DAE78", "#8FD4A4", "#2E7D50", "#FFE8D0", "#FFF8EE"];
-    const newParticles: Particle[] = Array.from({ length: 40 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      delay: Math.random() * 0.5,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      size: 4 + Math.random() * 8,
-      rotation: Math.random() * 360,
-    }));
-    setParticles(newParticles);
+    const generateParticles = () => {
+      const newParticles: Particle[] = Array.from({ length: 40 }, (_, i) => ({
+        id: i,
+        x: Math.random() * 100,
+        delay: Math.random() * 0.5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        size: 4 + Math.random() * 8,
+        rotation: Math.random() * 360,
+      }));
+      setParticles(newParticles);
+    };
+    generateParticles();
     const timer = setTimeout(() => setParticles([]), 3000);
     return () => clearTimeout(timer);
   }, [active]);

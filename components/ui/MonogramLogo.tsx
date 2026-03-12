@@ -11,7 +11,7 @@ export default function MonogramLogo({ className = "" }: { className?: string })
       transition={{ duration: 1.4, delay: 0.2, ease: "easeOut" }}
     >
       <span className="text-6xl md:text-8xl tracking-wide">И</span>
-      <span className="text-4xl md:text-6xl mx-2 md:mx-4 text-gold-light">&amp;</span>
+      <span className="text-4xl md:text-6xl mx-2 md:mx-4 text-gold">&amp;</span>
       <span className="text-6xl md:text-8xl tracking-wide">Л</span>
     </motion.div>
   );

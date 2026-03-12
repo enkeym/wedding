@@ -56,7 +56,7 @@ const cardVariants = {
 
 export default function DetailsSection() {
   return (
-    <section className="py-20 md:py-32 px-6 relative overflow-hidden">
+    <section className="section-wedding section-details py-20 md:py-32 px-6 relative overflow-hidden">
       <SectionDecorations variant="b" />
       <div className="max-w-4xl mx-auto relative z-1">
         <motion.h2
@@ -93,7 +93,7 @@ export default function DetailsSection() {
                 <h3 className="font-heading text-2xl md:text-3xl text-cream mb-2">
                   {item.title}
                 </h3>
-                <p className="text-base md:text-lg text-gold-light font-body leading-relaxed">
+                <p className="text-base md:text-lg text-cream/80 font-body leading-relaxed">
                   {item.text}
                 </p>
                 {item.link && (

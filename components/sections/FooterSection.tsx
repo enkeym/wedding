@@ -11,7 +11,7 @@ export default function FooterSection() {
       <SectionDecorations variant="b" showCorners={false} />
       <div className="max-w-2xl mx-auto relative z-1">
         <motion.p
-          className="font-body text-gold-light text-base tracking-widest uppercase mb-4"
+          className="font-body text-cream/80 text-base tracking-widest uppercase mb-4"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -53,7 +53,7 @@ export default function FooterSection() {
         </motion.p>
 
         <motion.blockquote
-          className="font-heading text-gold-light text-lg md:text-xl leading-relaxed mb-10 max-w-md mx-auto"
+          className="font-heading text-cream/90 text-lg md:text-xl leading-relaxed mb-10 max-w-md mx-auto"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -79,7 +79,7 @@ export default function FooterSection() {
         </motion.a>
 
         <motion.p
-          className="mt-16 text-sm text-gold-light font-body"
+          className="mt-16 text-sm text-cream/60 font-body"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}

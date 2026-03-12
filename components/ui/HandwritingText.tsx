@@ -34,6 +34,7 @@ export default function HandwritingText({
                 <motion.span
                   key={i}
                   className="inline-block"
+                  style={{ willChange: "clip-path, opacity" }}
                   initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
                   animate={
                     ready

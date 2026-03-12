@@ -61,8 +61,8 @@ export default function RSVPSection() {
   }
 
   const inputClasses =
-    "w-full px-4 py-3 bg-leaf/30 border border-sage/30 rounded-lg font-body text-cream placeholder:text-gold-light/50 focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-colors"
-  const labelClasses = "block text-base font-body text-gold-light mb-1.5"
+    "w-full px-4 py-3 bg-leaf/30 border border-sage/30 rounded-lg font-body text-cream placeholder:text-cream/40 focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-colors"
+  const labelClasses = "block text-base font-body text-cream/90 mb-1.5"
   const errorClasses = "text-rose text-xs mt-1 font-body"
 
   const conditionalFieldVariants = {
@@ -89,7 +89,7 @@ export default function RSVPSection() {
                 <h2 className="font-heading text-4xl md:text-5xl text-cream mb-4">
                   Ура!
                 </h2>
-                <p className="text-gold-light font-body text-lg">
+                <p className="text-cream/80 font-body text-lg">
                   Мы так рады, что Вы будете с нами!
                 </p>
               </>
@@ -101,7 +101,7 @@ export default function RSVPSection() {
                 <h2 className="font-heading text-4xl md:text-5xl text-cream mb-4">
                   Нам будет Вас не хватать
                 </h2>
-                <p className="text-gold-light font-body text-lg">
+                <p className="text-cream/80 font-body text-lg">
                   Мы обязательно поделимся с Вами фотографиями!
                 </p>
               </>
@@ -128,7 +128,7 @@ export default function RSVPSection() {
         </motion.h2>
 
         <motion.p
-          className="text-center text-gold-light font-body text-base md:text-lg mb-12 leading-relaxed"
+          className="text-center text-cream/70 font-body text-base md:text-lg mb-12 leading-relaxed"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}

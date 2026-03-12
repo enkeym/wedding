@@ -6,6 +6,7 @@ import { ChevronDown, Heart } from "lucide-react"
 import MonogramLogo from "@/components/ui/MonogramLogo"
 import GoldDivider from "@/components/ui/GoldDivider"
 import HandwritingText from "@/components/ui/HandwritingText"
+import SectionDecorations from "@/components/ui/SectionDecorations"
 
 const greeting = "Дорогие и любимые гости!"
 
@@ -39,7 +40,7 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <Image
-        src="/images/bacground.jpg"
+        src="/images/background.jpg"
         alt=""
         fill
         priority
@@ -50,6 +51,8 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
 
       <div className="absolute inset-0 bg-gradient-to-b from-forest/70 via-forest/50 to-forest/75" />
 
+      <SectionDecorations variant="a" showCorners={false} />
+
       <div className="relative z-20 text-center px-6 py-20 max-w-2xl mx-auto">
         <MonogramLogo className="mb-8 flex items-center justify-center" />
 
@@ -59,7 +62,7 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
           <HandwritingText
             text={greeting}
             duration={GREETING_DURATION}
-            className="text-5xl md:text-6xl font-heading text-cream"
+            className="text-5xl md:text-gray-50xl font-heading text-cream"
             delay={GREETING_DELAY}
             ready={ready}
           />
@@ -69,7 +72,7 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
               key={i}
               text={text}
               duration={PARAGRAPH_DURATION}
-              className="text-3xl md:text-4xl text-gold-light"
+              className="text-3xl md:text-3xl text-white"
               delay={getParagraphDelay(i)}
               ready={ready}
             />
