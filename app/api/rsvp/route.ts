@@ -52,10 +52,8 @@ function formatRSVPMessage(data: RSVPFormData): string {
       lines.push(`  👶 Дети: Нет`)
     }
 
-    if (data.needsTransfer === "yes") {
-      lines.push(`  🚐 Трансфер: Да, от метро`)
-    } else if (data.needsTransfer === "no") {
-      lines.push(`  🚗 Трансфер: Нет, приедет сам(а)`)
+    if (data.alcoholPreference) {
+      lines.push(`  🍷 Алкоголь: ${escapeHtml(data.alcoholPreference)}`)
     }
   }
 

@@ -7,7 +7,7 @@ import SectionDecorations from "@/components/ui/SectionDecorations"
 
 export default function FooterSection() {
   return (
-    <footer className="py-20 md:py-28 px-6 text-center relative overflow-hidden">
+    <footer className="section-wedding section-unified py-20 md:py-28 px-6 text-center relative overflow-hidden">
       <SectionDecorations variant="b" showCorners={false} />
       <div className="max-w-2xl mx-auto relative z-1">
         <motion.p

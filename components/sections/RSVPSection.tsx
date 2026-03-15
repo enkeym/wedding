@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { PartyPopper, HeartCrack, Heart } from "lucide-react"
 import { rsvpSchema, type RSVPFormData } from "@/lib/schema"
 import { formatPhoneMask } from "@/lib/utils"
-import { DIETARY_OPTIONS } from "@/lib/constants"
+import { DIETARY_OPTIONS, ALCOHOL_OPTIONS } from "@/lib/constants"
 import ConfettiEffect from "@/components/ui/ConfettiEffect"
 import GoldDivider from "@/components/ui/GoldDivider"
 import SectionDecorations from "@/components/ui/SectionDecorations"
@@ -72,7 +72,7 @@ export default function RSVPSection() {
 
   if (status === "success-yes" || status === "success-no") {
     return (
-      <section className="py-20 md:py-32 px-6 relative overflow-hidden">
+      <section className="section-wedding section-unified py-20 md:py-32 px-6 relative overflow-hidden">
         <SectionDecorations variant="c" />
         <div className="max-w-xl mx-auto text-center relative z-1">
           <ConfettiEffect active={showConfetti} />
@@ -114,7 +114,7 @@ export default function RSVPSection() {
   }
 
   return (
-    <section className="py-20 md:py-32 px-6 relative overflow-hidden">
+    <section className="section-wedding section-unified py-20 md:py-32 px-6 relative overflow-hidden">
       <SectionDecorations variant="c" />
       <div className="max-w-xl mx-auto relative z-1">
         <motion.h2
@@ -136,6 +136,7 @@ export default function RSVPSection() {
         >
           Пожалуйста, подтвердите своё присутствие, заполнив форму ниже. Это
           поможет нам подготовить всё наилучшим образом для каждого гостя.
+          Будет организован транспорт от загса до места празднования.
         </motion.p>
 
         <motion.form
@@ -297,6 +298,28 @@ export default function RSVPSection() {
                 </div>
 
                 <div>
+                  <label className={labelClasses}>Предпочтения по алкоголю</label>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    {ALCOHOL_OPTIONS.map((option) => (
+                      <label
+                        key={option}
+                        className="flex items-center gap-2 p-2 rounded-lg border border-sage/20 bg-leaf/20 hover:border-sage/40 cursor-pointer transition-colors"
+                      >
+                        <input
+                          type="radio"
+                          value={option}
+                          {...register("alcoholPreference")}
+                          className="accent-sage"
+                        />
+                        <span className="text-xs font-body text-cream">
+                          {option}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
                   <label className={labelClasses}>Будете ли Вы с детьми?</label>
                   <div className="flex gap-3">
                     <label className="flex items-center gap-2 p-2 px-4 rounded-lg border border-sage/20 bg-leaf/20 hover:border-sage/40 cursor-pointer transition-colors">
@@ -340,34 +363,6 @@ export default function RSVPSection() {
                     </motion.div>
                   )}
                 </AnimatePresence>
-
-                <div>
-                  <label className={labelClasses}>Нужен ли Вам трансфер?</label>
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <label className="flex items-center gap-2 p-2 px-4 rounded-lg border border-sage/20 bg-leaf/20 hover:border-sage/40 cursor-pointer transition-colors">
-                      <input
-                        type="radio"
-                        value="yes"
-                        {...register("needsTransfer")}
-                        className="accent-sage"
-                      />
-                      <span className="text-sm font-body text-cream">
-                        Да, от метро
-                      </span>
-                    </label>
-                    <label className="flex items-center gap-2 p-2 px-4 rounded-lg border border-sage/20 bg-leaf/20 hover:border-sage/40 cursor-pointer transition-colors">
-                      <input
-                        type="radio"
-                        value="no"
-                        {...register("needsTransfer")}
-                        className="accent-sage"
-                      />
-                      <span className="text-sm font-body text-cream">
-                        Нет, приеду сам(а)
-                      </span>
-                    </label>
-                  </div>
-                </div>
 
                 <div>
                   <label className={labelClasses}>

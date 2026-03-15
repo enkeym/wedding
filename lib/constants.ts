@@ -66,4 +66,14 @@ export const DIETARY_OPTIONS = [
   "Другое"
 ]
 
+export const ALCOHOL_OPTIONS = [
+  "Ром",
+  "Виски",
+  "Водка",
+  "Вино белое",
+  "Вино красное",
+  "Шампанское",
+  "Без алкоголя"
+]
+
 export const TELEGRAM_CHAT_URL = "https://t.me/+skPSyWjizG9kMTU6"

@@ -16,7 +16,7 @@ const locations = [
 
 export default function MapSection() {
   return (
-    <section className="py-20 md:py-32 px-6 relative overflow-hidden">
+    <section className="section-wedding section-unified py-20 md:py-32 px-6 relative overflow-hidden">
       <SectionDecorations variant="a" showCorners={false} />
       <div className="max-w-4xl mx-auto relative z-1">
         <motion.h2

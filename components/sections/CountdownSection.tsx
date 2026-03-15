@@ -40,7 +40,7 @@ export default function CountdownSection() {
   return (
     <section
       id="countdown"
-      className="section-wedding section-countdown py-20 md:py-32 px-6 relative overflow-hidden"
+      className="section-wedding section-unified py-20 md:py-32 px-6 relative overflow-hidden"
     >
       <SectionDecorations variant="a" />
       <div className="max-w-4xl mx-auto text-center relative z-1">

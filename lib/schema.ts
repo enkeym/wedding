@@ -14,9 +14,9 @@ export const rsvpSchema = z.object({
   }),
   guestCount: z.number().min(1).max(5).optional(),
   dietary: z.array(z.string()).optional(),
+  alcoholPreference: z.string().optional(),
   hasChildren: z.enum(["yes", "no"]).optional(),
   childrenCount: z.number().min(1).max(10).optional(),
-  needsTransfer: z.enum(["yes", "no"]).optional(),
   wishes: z.string().optional(),
 });
 
