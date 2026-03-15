@@ -17,6 +17,13 @@ export default function Home() {
   const [pastHero, setPastHero] = useState(false)
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      history.scrollRestoration = "manual"
+      window.scrollTo(0, 0)
+    }
+  }, [])
+
+  useEffect(() => {
     const onScroll = () =>
       setPastHero(window.scrollY > window.innerHeight * 0.8)
     window.addEventListener("scroll", onScroll, { passive: true })

@@ -59,11 +59,11 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
 
         <GoldDivider />
 
-        <div className="space-y-4 mt-4">
+        <div className="space-y-5 mt-4">
           <HandwritingText
             text={greeting}
             duration={GREETING_DURATION}
-            className="text-5xl md:text-6xl font-greeting text-cream"
+            className="text-4xl md:text-6xl lg:text-7xl font-greeting text-cream font-semibold"
             delay={GREETING_DELAY}
             ready={ready}
           />
@@ -73,7 +73,7 @@ export default function HeroSection({ ready = false }: { ready?: boolean }) {
               key={i}
               text={text}
               duration={PARAGRAPH_DURATION}
-              className="text-3xl md:text-3xl text-white"
+              className="text-xl md:text-2xl lg:text-3xl text-cream/95 leading-relaxed"
               delay={getParagraphDelay(i)}
               ready={ready}
             />
