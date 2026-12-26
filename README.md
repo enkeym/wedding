@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wedding invitation
 
-## Getting Started
+[View the invitation](https://wedding-zeta-gules.vercel.app)
 
-First, run the development server:
+A single-page invitation in Russian. Guests can check the countdown, browse the wedding schedule, find the venue on a map and RSVP. The hosts receive responses in Telegram.
 
-```bash
+**Next.js 16 · React 19 · TypeScript · Tailwind CSS · Framer Motion**
+
+## How it works
+
+- [Page layout](app/page.tsx) combines the invitation sections with animated transitions.
+- [RSVP form](components/sections/RSVPSection.tsx) uses React Hook Form and posts guest responses to `/api/rsvp`.
+- [API route](app/api/rsvp/route.ts) validates each response with Zod and sends a formatted message through the Telegram Bot API.
+
+## Run locally
+
+Use Node.js 20.9 or later and npm.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). Use `npm run lint` to check the code and `npm run build` to create a production build.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Test RSVP delivery
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in `.env.local` and restart the development server. Use a test chat and fictional guest details. Submit the form and check that the message arrives in Telegram.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+If either variable is missing, the server logs the guest response and skips delivery. The form can also report success after a Telegram delivery failure. Check the destination chat before sharing the invitation with guests.
