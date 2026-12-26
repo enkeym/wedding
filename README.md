@@ -1,6 +1,6 @@
 # Wedding invitation
 
-[View the invitation](https://wedding-zeta-gules.vercel.app)
+[View the invitation](https://enkeym-wedding.vercel.app)
 
 A single-page invitation in Russian. Guests can check the countdown, browse the wedding schedule, find the venue on a map and RSVP. The hosts receive responses in Telegram.
 
